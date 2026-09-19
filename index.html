@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GAME WORLD</title>
+<style>
+:root{--bg:#070812;--p:#111528;--line:#ffffff16;--txt:#f7f8ff;--muted:#a8afc7;--a:#7c5cff;--b:#00d4ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#29204d,#090a15 45%,#05060c);color:var(--txt);font-family:Tahoma,Arial,sans-serif}
+button,input{font:inherit}button{color:#fff;border:0;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:#080a14dd;backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:12px}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;gap:10px}.brand{font-weight:900;font-size:20px;flex:1}.brand span{color:#8c76ff}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b))}
+.coin{background:#ffffff0a;padding:10px 13px;border-radius:14px}
+main{max-width:1150px;margin:auto;padding:18px}
+.hero{display:grid;grid-template-columns:1.5fr .8fr;gap:15px;margin:10px 0 20px}
+.panel{background:linear-gradient(145deg,#12172b,#0d1120);border:1px solid var(--line);border-radius:25px;padding:20px;box-shadow:0 20px 70px #0004}
+.hero h1{font-size:clamp(30px,7vw,54px);margin:4px 0 12px}.hero p{color:var(--muted);line-height:1.9}
+.cta{padding:13px 20px;border-radius:15px;background:linear-gradient(135deg,var(--a),#ad4dff)}
+.ghost{padding:12px 18px;border-radius:15px;background:#ffffff0b;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#ffffff07;border-radius:17px;padding:14px;text-align:center}.stat b{display:block;font-size:22px}.stat small,.sub{color:var(--muted)}
+.sectionHead{display:flex;align-items:center;gap:10px;margin:18px 0 10px}.sectionHead h2{margin:0;flex:1}
+.search{padding:12px 15px;background:#ffffff08;border:1px solid var(--line);color:white;border-radius:14px;max-width:230px}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:6px}.filter{white-space:nowrap;padding:9px 13px;border-radius:999px;background:#ffffff08;color:#c8cde0}.filter.active{background:#7c5cff;color:white}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.game{min-height:190px;position:relative;overflow:hidden;text-align:right;background:linear-gradient(145deg,#171c35,#0d1120);border:1px solid var(--line);border-radius:23px;padding:16px;transition:.2s}.game:active{transform:scale(.97)}
+.ico{font-size:42px}.game h3{margin:12px 0 6px}.game p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.tag{position:absolute;top:12px;left:12px;font-size:11px;background:#ffffff12;border-radius:9px;padding:6px}.play{position:absolute;bottom:12px;right:12px;left:12px;padding:10px;border-radius:12px;background:#ffffff0b}
+.roomBar{display:flex;gap:9px;flex-wrap:wrap}.roomBar select{padding:13px;background:#111528;border:1px solid var(--line);color:white;border-radius:14px;min-width:150px}.onlineGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.copyCode{font-size:22px;letter-spacing:4px;background:#ffffff08;padding:14px;border-radius:14px;text-align:center;margin:10px 0}.mutedBtn{background:#ffffff0b;border:1px solid var(--line);padding:10px 12px;border-radius:12px}.statusDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#aaa;margin-left:6px}.onlineGame{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.roomBar input{flex:1;min-width:180px;padding:13px;background:#ffffff08;border:1px solid var(--line);border-radius:14px;color:white}
+.roomList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.room{padding:14px;border-radius:18px;background:#ffffff07;border:1px solid var(--line)}.room b{display:block;margin-bottom:8px}.room button{margin-top:10px;width:100%;padding:10px;border-radius:12px;background:#ffffff10}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#03040acc;backdrop-filter:blur(12px);padding:15px;align-items:center;justify-content:center}.modal.show{display:flex}
+.modalBox{width:min(760px,96vw);max-height:92vh;overflow:auto;background:#10152a;border:1px solid var(--line);border-radius:28px;padding:20px}.close{float:left;width:40px;height:40px;border-radius:50%;background:#ffffff0c}
+.modalTop{display:flex;align-items:center;gap:12px}.big{font-size:50px}.modalTop h2{margin:0}.players{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.player{background:#ffffff08;border:1px solid var(--line);padding:10px 12px;border-radius:14px}
+.cards{display:flex;gap:8px;overflow:auto;padding:10px 2px;min-height:120px}.card{min-width:72px;height:100px;border-radius:13px;background:#fafaff;color:#111;display:grid;place-items:center;font-size:30px}.card:active{transform:translateY(-8px)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:330px;margin:15px auto}.cell{aspect-ratio:1;border-radius:15px;background:#ffffff09;border:1px solid var(--line);font-size:35px;color:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.notice{padding:11px 14px;border-radius:13px;background:#37e69a12;color:#aaf3d2;margin:10px 0}
+.chat{background:#080b16;border-radius:17px;padding:12px;margin-top:12px}.msgs{height:110px;overflow:auto;color:#d8dcef;font-size:13px;line-height:2}.chatRow{display:flex;gap:6px}.chatRow input{flex:1;background:#ffffff08;border:1px solid var(--line);color:white;border-radius:12px;padding:10px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.games{grid-template-columns:repeat(2,1fr)}.roomList{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){main{padding:12px}.games{gap:9px}.game{min-height:175px;padding:13px}.ico{font-size:34px}.search{width:100%;max-width:none}.sectionHead{flex-wrap:wrap}.sectionHead h2{width:100%}}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+
+/* ===== GameWorld visual upgrade ===== */
+:root{--gold:#ffd166;--cyan:#56d9ff;--pink:#ff6b9d;--green:#62e6a8}
+body{background:radial-gradient(circle at 15% 5%,#1b2350 0,transparent 30%),radial-gradient(circle at 85% 10%,#24133f 0,transparent 28%),#070a14}
+.panel,.game,.room{box-shadow:0 12px 35px #0005;backdrop-filter:blur(10px)}
+.game{cursor:pointer;background:linear-gradient(145deg,#151b34e8,#0b1020e8);transition:transform .18s,box-shadow .18s,border-color .18s}
+.game:hover{transform:translateY(-4px);box-shadow:0 18px 42px #0008;border-color:#6f72ff}
+.game:before{content:"";position:absolute;inset:-40% 45% auto -25%;height:120px;background:radial-gradient(circle,#ffffff18,transparent 65%);pointer-events:none}
+.game .play{margin-top:12px;width:100%;border:1px solid #ffffff18;border-radius:12px;padding:10px;background:linear-gradient(90deg,#ffffff12,#ffffff07);color:#fff;font-weight:700}
+.tag{border:1px solid #ffffff18;padding:4px 8px;border-radius:999px;font-size:11px;background:#ffffff08}
+.upgradeGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin:12px 0}
+.missionList{display:grid;gap:9px}.mission{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:11px;border-radius:15px;background:#ffffff08;border:1px solid #ffffff0d}.mission .mi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ffffff15,#ffffff05);font-size:20px}.mission b{display:block}.mission small{color:var(--muted)}.mission progress{width:100%;height:7px;margin-top:6px;accent-color:var(--cyan)}
+.statGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.miniStat{padding:12px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff0d}.miniStat b{display:block;font-size:20px}.miniStat small{color:var(--muted)}
+.questBadge{display:inline-flex;gap:5px;align-items:center;padding:5px 8px;border-radius:999px;background:#ffd16618;color:#ffd166;font-size:11px;font-weight:700}
+.progressWide{height:10px;background:#ffffff0b;border-radius:99px;overflow:hidden}.progressWide i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--pink));border-radius:99px}
+.modalBackdrop{background:linear-gradient(180deg,#050714dd,#070a14f5)!important}
+.bigGameHero{padding:16px;border-radius:20px;background:linear-gradient(135deg,#ffffff0c,#ffffff03);border:1px solid #ffffff12;margin:10px 0 14px}.bigGameHero .big{font-size:52px;filter:drop-shadow(0 8px 15px #0008)}
+.toastGW{position:fixed;right:14px;bottom:18px;z-index:9999;background:#11182aee;border:1px solid #ffffff1a;color:#fff;padding:12px 15px;border-radius:14px;box-shadow:0 14px 40px #0008;transform:translateY(120px);transition:.25s}.toastGW.show{transform:translateY(0)}
+@media(max-width:700px){.upgradeGrid{grid-template-columns:1fr}.statGrid{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== Continuous polish pass ===== */
+.proHub{margin-top:12px}.activityList{display:grid;gap:8px}.activityItem{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff10;background:linear-gradient(90deg,#ffffff08,#ffffff03);border-radius:14px}.activityIcon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff09;font-size:20px}.activityText{flex:1}.activityText b{display:block;font-size:13px}.activityText small{color:var(--muted)}.activityTime{font-size:10px;color:#8e96b5}.achievementMini{display:grid;gap:8px}.achMini{display:grid;grid-template-columns:34px 1fr auto;gap:9px;align-items:center;padding:9px;border-radius:13px;background:#ffffff07;border:1px solid #ffffff0d}.achMini .achIcon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd16620,#ff6b9d15)}.achMini small{color:var(--muted);display:block}.achDone{color:#62e6a8;font-weight:800;font-size:11px}.quickContinue{margin-top:12px;border:1px solid #ffffff12;background:linear-gradient(100deg,#7c5cff18,#22d3ee0d);border-radius:18px;padding:12px;display:flex;align-items:center;gap:12px}.quickContinue .qcIcon{font-size:34px}.quickContinue>div:nth-child(2){flex:1}.quickContinue b{display:block}.quickContinue small{color:var(--muted)}
+@media(max-width:520px){.quickContinue{align-items:flex-start}.activityTime{display:none}}
+</style>
+<style id="gw-pass3-style">
+.gw-livebar{position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 12px;margin:-4px -4px 12px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(135deg,rgba(25,25,35,.94),rgba(10,10,18,.92));backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.gw-pulse{width:9px;height:9px;border-radius:50%;background:#43e08a;box-shadow:0 0 0 0 rgba(67,224,138,.5);animation:gwpulse 1.8s infinite}.gw-pulse.off{background:#777;animation:none}
+@keyframes gwpulse{70%{box-shadow:0 0 0 8px rgba(67,224,138,0)}100%{box-shadow:0 0 0 0 rgba(67,224,138,0)}}
+.gw-quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.gw-quick button{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 7px;background:rgba(255,255,255,.055);color:inherit;font-weight:700}.gw-quick button:active{transform:scale(.97)}
+.gw-toast{position:fixed;left:12px;right:12px;bottom:18px;z-index:100;display:none;padding:12px 14px;border-radius:14px;background:rgba(20,20,28,.96);border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 34px rgba(0,0,0,.35);text-align:center}.gw-toast.show{display:block;animation:gwup .22s ease}@keyframes gwup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gw-section{border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:13px;margin:12px 0;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018))}.gw-section h3{margin:0 0 9px}.gw-row{display:flex;gap:8px;overflow:auto}.gw-chip{white-space:nowrap;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-size:12px}.gw-meter{height:7px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.gw-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ee7ff,#8b7cff);border-radius:inherit;transition:width .5s}
+@media(max-width:420px){.gw-quick{grid-template-columns:repeat(3,1fr)}.gw-livebar{font-size:12px}}
+</style></head>
+<body>
+<div id="gw9QuickPanel" style="position:sticky;top:0;z-index:40;padding:8px 10px;background:rgba(10,12,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)">
+  <div style="display:flex;gap:8px;overflow:auto;scrollbar-width:none">
+    <button data-gw-nav="games" class="gw-chip">🎮 بازی‌ها</button>
+    <button data-gw-nav="missions" class="gw-chip">🎯 مأموریت‌ها</button>
+    <button data-gw-nav="profile" class="gw-chip">👤 پروفایل</button>
+    <button data-gw-nav="shop" class="gw-chip">🛒 فروشگاه</button>
+  </div>
+</div><div id="accessGate" class="accessGate" role="dialog" aria-modal="true">
+  <div class="accessBox"><div style="margin-top:8px;opacity:.8;font-size:13px">🔄 رمز دسترسی هر روز به‌صورت خودکار عوض می‌شود.</div>
+    <div class="accessIcon">🔐</div>
+    <div class="accessBadge">GAME WORLD • ورود اعضا</div>
+    <h2>برای ورود به سایت اول وارد گروه شوید</h2>
+    <p>اگر می‌خواهی از GameWorld استفاده کنی، ابتدا وارد گروه ما شو. رمز ورود سایت هر روز تغییر می‌کند و رمز جدید در گروه اعلام می‌شود.</p>
+    <a class="groupBtn" href="https://ble.ir/join/EsxwRQW2v4" target="_blank" rel="noopener">📢 ورود به گروه</a>
+    <button class="confirmBtn" type="button" onclick="showAccessPassword()">🔑 وارد شدم؛ رمز را وارد می‌کنم</button>
+    <div id="accessPasswordArea" class="accessPasswordArea">
+      <input id="sitePassword" type="password" inputmode="text" autocomplete="off" placeholder="رمز سایت را وارد کن" maxlength="80">
+      <button class="cta" type="button" onclick="verifySitePassword()">🚀 ورود به سایت</button>
+      <div id="accessMessage" class="accessMessage"></div>
+    </div>
+    <small>هر بار که سایت را باز کنی، این صفحه ورود دوباره نمایش داده می‌شود.</small>
+  </div>
+</div>
+<style>
+.accessGate{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 15%,#29204d,#05060c 65%);display:flex;align-items:center;justify-content:center;padding:18px}
+.accessBox{width:min(500px,94vw);background:linear-gradient(145deg,#151b32,#0b0f1d);border:1px solid #ffffff18;border-radius:28px;padding:26px;text-align:center;box-shadow:0 30px 100px #000b}
+.accessIcon{font-size:54px;margin-bottom:8px}.accessBadge{display:inline-block;background:#7c5cff22;color:#cfc7ff;border:1px solid #7c5cff55;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.accessBox h2{font-size:25px;margin:16px 0 10px}.accessBox p{color:#b5bbd0;line-height:1.9;margin:0 0 18px}.accessBox small{display:block;color:#858ca5;margin-top:14px;line-height:1.7}
+.groupBtn,.confirmBtn{display:block;width:100%;padding:13px 16px;border-radius:15px;margin-top:9px;text-decoration:none;font-weight:800}.groupBtn{background:linear-gradient(135deg,#7c5cff,#ad4dff);color:white}.confirmBtn{background:#ffffff0b;border:1px solid #ffffff16;color:white}
+.accessPasswordArea{display:none;margin-top:12px}.accessPasswordArea.show{display:block}.accessPasswordArea input{width:100%;padding:13px;border-radius:14px;background:#080b16;border:1px solid #ffffff18;color:white;outline:none;margin-bottom:8px;text-align:center}.accessMessage{min-height:22px;color:#ffb4b4;font-size:13px;margin-top:7px}
+body.accessLocked{overflow:hidden}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+  document.body.classList.add('accessLocked');
+  window.showAccessPassword=function(){
+    const a=document.getElementById('accessPasswordArea'); a.classList.add('show');
+    setTimeout(()=>document.getElementById('sitePassword')?.focus(),50);
+  };
+  window.verifySitePassword=async function(){
+    const input=document.getElementById('sitePassword'), msg=document.getElementById('accessMessage');
+    const password=input.value.trim();
+    if(!password){msg.textContent='رمز را وارد کن.';return;}
+    msg.textContent='در حال بررسی...';
+    try{
+      const r=await fetch('/verify-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password})});
+      const data=await r.json();
+      if(data.ok){document.getElementById('accessGate').remove();document.body.classList.remove('accessLocked');}
+      else msg.textContent='❌ رمز اشتباه است. رمز امروز که در گروه اعلام شده را وارد کن.';
+    }catch(e){msg.textContent='⚠️ ارتباط با سرور برقرار نشد.';}
+  };
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('accessPasswordArea')?.classList.contains('show')) window.verifySitePassword();});
+})();
+</script>
+
+<header class="top"><div class="nav"><div class="brand">🎮 GAME <span>WORLD</span></div><div class="coin">🪙 <b>1250</b></div><div class="avatar">👤</div></div></header>
+<main>
+<section class="panel profilePanel" id="profilePanel">
+  <div class="profileImg" id="profileAvatar">👤</div>
+  <div class="profileInfo"><b id="profileName">بازیکن</b><small class="sub">پروفایل GameWorld · آماده برای اتصال رسمی به بله</small></div>
+  <div class="profileActions"><button class="ghost" onclick="editProfile()">✏️ ویرایش</button></div>
+</section>
+<section class="hero">
+<div class="panel"><div style="color:#9d91ff;font-weight:bold">MULTIPLAYER HUB</div><h1>بازی کن، اتاق بساز، رقابت کن.</h1><p>مرکز بازی موبایلی با ۳۰ بازی مختلف. بازی را انتخاب کن، اتاق بساز یا با کد وارد اتاق دوستت شو.</p><button class="cta" onclick="rooms.scrollIntoView({behavior:'smooth'})">🏠 ساخت اتاق</button> <button class="ghost" onclick="showGame(0)">🎲 بازی سریع</button></div>
+<div class="panel"><div class="stats"><div class="stat"><b>30</b><small>بازی</small></div><div class="stat"><b>4,820</b><small>بازیکن</small></div><div class="stat"><b id="roomCount">3</b><small>اتاق فعال</small></div></div><p>Level 12 · 680 / 1000 XP</p><div style="height:8px;background:#ffffff0b;border-radius:10px"><div style="width:68%;height:100%;background:linear-gradient(90deg,var(--a),var(--b));border-radius:10px"></div></div></div>
+</section>
+<section id="rooms" class="panel">
+<div class="sectionHead"><h2>🏠 اتاق‌های آنلاین</h2><span class="sub">۳۰ بازی · یک سیستم اتاق · همگام‌سازی آنلاین</span></div>
+<div class="roomBar"><input id="playerName" placeholder="نام بازیکن" maxlength="24"><input id="roomName" placeholder="نام اتاق جدید" maxlength="35"><select id="gameSelect">
+<option>مافیا</option><option>شطرنج</option><option>حکم</option><option>UNO</option><option>کارت</option><option>دوز</option><option>حدس کلمه</option><option>کوئیز</option><option>2048 رقابتی</option><option>مین‌یاب</option><option>پازل سرعتی</option><option>سنگ کاغذ قیچی</option><option>هدف‌گیری</option><option>مسابقه ماشین</option><option>مسابقه دویدن</option><option>بقا مقابل هیولا</option><option>تیر و کمان</option><option>دوئل</option><option>دفاع قلعه</option><option>جمع‌آوری سکه</option><option>اشیای مخفی</option><option>نقاشی و حدس</option><option>گنج‌یابی</option><option>ترکیب آیتم‌ها</option><option>پادشاه</option><option>نقش مخفی</option><option>بازی انتخابی</option><option>گفت‌وگوی رقابتی</option><option>تور روزانه</option><option>تاس</option><option>تصاحب قلمرو</option><option>چالش نهایی</option></select><button class="cta" onclick="createOnlineRoom()">➕ ساخت آنلاین</button><input id="roomCode" placeholder="کد اتاق" maxlength="8"><button class="ghost" onclick="joinOnlineRoom()">🔗 ورود آنلاین</button></div><div class="notice" id="serverNotice">🔄 در حال اتصال به سرور...</div>
+<div id="roomList" class="roomList" style="margin-top:12px"></div>
+</section>
+<section class="upgradeGrid">
+  <div class="panel">
+    <div class="sectionHead"><h2>🎯 مأموریت‌های امروز</h2><span class="questBadge">+ XP و سکه</span></div>
+    <div class="missionList" id="missionList"></div>
+  </div>
+  <div class="panel">
+    <div class="sectionHead"><h2>🏅 پیشرفت بازیکن</h2><span class="sub">امروز</span></div>
+    <div class="statGrid">
+      <div class="miniStat"><b id="gwLevel">12</b><small>Level</small></div>
+      <div class="miniStat"><b id="gwXP">680</b><small>XP</small></div>
+      <div class="miniStat"><b id="gwCoins">240</b><small>سکه</small></div>
+      <div class="miniStat"><b id="gwStreak">3🔥</b><small>زنجیره</small></div>
+    </div>
+    <div style="margin-top:13px"><div class="sub" style="margin-bottom:6px">تا سطح بعد</div><div class="progressWide"><i id="gwXPBar" style="width:68%"></i></div></div>
+    <button class="ghost" style="width:100%;margin-top:11px" onclick="claimDailyMission()">🎁 دریافت پاداش روزانه</button>
+  </div>
+</section>
+
+<section class="upgradeGrid proHub">
+  <div class="panel">
+    <div class="sectionHead"><h2>⚡ مرکز فعالیت</h2><span class="questBadge">زنده</span></div>
+    <div class="activityList" id="activityList"></div>
+  </div>
+  <div class="panel">
+    <div class="sectionHead"><h2>🏆 دستاوردهای بعدی</h2><span class="sub">قابل باز شدن</span></div>
+    <div class="achievementMini" id="achievementMini"></div>
+  </div>
+</section>
+
+<div class="sectionHead"><h2>🔥 همه بازی‌ها</h2><input id="search" class="search" placeholder="جستجوی بازی..." oninput="renderGames()"></div>
+<div class="filters" id="filters"></div><div class="games" id="games"></div>
+</main>
+<div class="modal" id="modal"><div class="modalBox"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<script>
+const games=[
+['🕵️','مافیا','اجتماعی','نقش مخفی، شب و روز، رأی‌گیری و چت'],['♟️','شطرنج','فکری','صفحه شطرنج و نوبت دو نفره'],['🃏','حکم','کارت','دسته کارت، نوبت و امتیاز'],['🎴','UNO','کارت','کارت‌های رنگی و بازی سریع'],['⭕','دوز','کلاسیک','رقابت دو نفره ۳×۳'],['🎨','نقاشی و حدس','اجتماعی','یک نفر می‌کشد و بقیه حدس می‌زنند'],['🧠','حدس کلمه','فکری','کلمه مخفی را پیدا کن'],['✊','سنگ کاغذ قیچی','کلاسیک','مسابقه سریع'],['🎯','هدف‌گیری','مهارتی','هدف‌ها را لمس کن'],['🏎️','مسابقه ماشین','رقابتی','مسابقه بازیکنان'],['🏃','دویدن سریع','مهارتی','سرعت عمل'],['🧟','بقای هیولا','بقا','همکاری برای بقا'],['🏹','تیر و کمان','مهارتی','هدف‌گیری و رکورد'],['⚔️','دوئل','رقابتی','نبرد نوبتی'],['🏰','دفاع قلعه','استراتژی','مدیریت منابع'],['🪙','جمع سکه','مهارتی','سکه‌ها را جمع کن'],['❓','اطلاعات عمومی','فکری','سؤال چندگزینه‌ای'],['🔍','شیء مخفی','فکری','اشیای پنهان را پیدا کن'],['🗺️','گنج‌یابی','ماجراجویی','سرنخ‌ها را دنبال کن'],['🎲','تاس‌سلطان','کلاسیک','رقابت با تاس'],['👑','پادشاهی','استراتژی','قلمرو و منابع'],['🎭','نقش مخفی','اجتماعی','نقش خودت را پیدا کن'],['💬','چالش گفتگو','اجتماعی','انتخاب دیالوگ'],['❤️','آشنایی و انتخاب','اجتماعی','سناریوی دوستانه با انتخاب آزاد'],['🧩','پازل سرعتی','فکری','حل سریع پازل'],['💣','مین‌یاب','فکری','خانه‌های امن را پیدا کن'],['🔢','2048 رقابتی','کلاسیک','بیشترین امتیاز'],['🌍','تصاحب قلمرو','استراتژی','گسترش قلمرو'],['🧪','آزمایشگاه','خلاقانه','ترکیب آیتم‌ها'],['🏆','چالش روزانه','رقابتی','مأموریت روزانه']
+];
+const cats=['همه','کلاسیک','کارت','فکری','اجتماعی','رقابتی','مهارتی','استراتژی','ماجراجویی','بقا','خلاقانه'];
+let activeCat='همه';
+let roomsData=[{name:'شب مافیا',code:'MAF482',game:'مافیا',players:5,max:10},{name:'شطرنج دوستان',code:'CHE921',game:'شطرنج',players:1,max:2},{name:'جام کارت‌ها',code:'CAR773',game:'UNO',players:3,max:4}];
+function renderFilters(){filters.innerHTML=cats.map(c=>'<button class="filter '+(c==activeCat?'active':'')+'" onclick="activeCat=\''+c+'\';renderFilters();renderGames()">'+c+'</button>').join('')}
+function renderGames(){let q=search.value.trim().toLowerCase();gamesEl=document.getElementById('games');gamesEl.innerHTML=games.map((g,i)=>({g,i})).filter(x=>(activeCat=='همه'||x.g[2]==activeCat)&&(!q||x.g[1].toLowerCase().includes(q))).map(x=>'<article class="game" onclick="showGame('+x.i+')"><span class="tag">'+x.g[2]+'</span><div class="ico">'+x.g[0]+'</div><h3>'+x.g[1]+'</h3><p>'+x.g[3]+'</p><div class="sub">⭐ ماموریت اختصاصی · 🌐 آنلاین</div><button class="play">▶ ورود به بازی</button></article>').join('')}
+function renderRooms(){roomList.innerHTML=roomsData.map((r,i)=>'<div class="room"><b>'+r.name+'</b><small>🎮 '+r.game+' · 👥 '+r.players+'/'+r.max+'</small><small style="display:block;margin-top:5px">کد: '+r.code+'</small><button onclick="enterRoom('+i+')">ورود به اتاق</button></div>').join('');roomCount.textContent=roomsData.length}
+function createRoom(){let n=roomName.value.trim()||'اتاق جدید';let code=Math.random().toString(36).slice(2,8).toUpperCase();roomsData.unshift({name:n,code,game:'انتخاب نشده',players:1,max:8});roomName.value='';renderRooms();alert('اتاق ساخته شد. کد: '+code)}
+function joinRoom(){let c=roomCode.value.trim().toUpperCase();let i=roomsData.findIndex(r=>r.code==c);if(i>=0)enterRoom(i);else alert('این کد در دموی فعلی پیدا نشد.')}
+function enterRoom(i){let r=roomsData[i];modal.classList.add('show');modalContent.innerHTML='<div class="modalTop"><div class="big">🏠</div><div><h2>'+r.name+'</h2><div class="sub">کد اتاق: '+r.code+'</div></div></div><div class="questBadge">🎯 مأموریت: یک دست بازی کن و XP بگیر</div></div><div class="notice">اتاق آماده است. این نسخه فعلاً بازیکنان واقعی را از اینترنت همگام نمی‌کند.</div><div class="players"><span class="player">👤 شما</span>'+Array.from({length:Math.max(0,r.players-1)},(_,i)=>'<span class="player">👤 بازیکن '+(i+2)+'</span>').join('')+'</div><button class="cta" onclick="showGame(0)">🎮 شروع بازی</button>'}
+function showGame(i){let g=games[i];modal.classList.add('show');let body='<div class="bigGameHero"><div class="modalTop"><div class="big">'+g[0]+'</div><div><h2>'+g[1]+'</h2><div class="sub">'+g[2]+' · '+g[3]+'</div></div></div>';if(g[1]=='دوز')body+=tic();else if(g[2]=='کارت')body+=cards();else if(g[1]=='سنگ کاغذ قیچی')body+=rps();else if(g[1]=='شطرنج')body+=chess();else body+=generic(g);modalContent.innerHTML=body}
+function generic(g){return '<div class="notice">🎮 حالت '+g[1]+' در نسخه پایه آماده است.</div><div class="players"><span class="player">👤 شما</span><span class="player">👤 حریف منتظر</span></div><div class="actions"><button class="cta" onclick="alert(\'درخواست بازی ارسال شد!\')">دعوت بازیکن</button><button class="ghost" onclick="alert(\'حریف تصادفی پیدا شد!\')">حریف تصادفی</button></div><div class="chat"><div class="msgs" id="msgs">سیستم: به اتاق بازی خوش آمدی.</div><div class="chatRow"><input id="msg" placeholder="پیام..."><button class="ghost" onclick="sendMsg()">ارسال</button></div></div>'}
+let t=['','','','','','','','',''];
+function tic(){return '<div class="notice" id="turn">نوبت شما: X</div><div class="board" id="board">'+Array(9).fill(0).map((_,i)=>'<button class="cell" onclick="move('+i+')"></button>').join('')+'</div><button class="ghost" onclick="showGame(4)">شروع دوباره</button>'}
+function move(i){if(t[i])return;t[i]='X';let b=document.querySelectorAll('.cell');b[i].textContent='X';if(win(t)){turn.textContent='🎉 شما برنده شدید!';return}let e=t.findIndex(x=>!x);if(e>=0){t[e]='O';b[e].textContent='O';if(win(t))turn.textContent='حریف برنده شد!'}}
+function win(a){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(x=>a[x[0]]&&a[x[0]]==a[x[1]]&&a[x[1]]==a[x[2]])}
+function cards(){let suits=['♥️','♦️','♣️','♠️'];return '<h3>دسته کارت</h3><div class="cards">'+[...Array(8)].map((_,i)=>'<button class="card" onclick="this.classList.toggle(\'dark\')">'+suits[i%4]+'<br>'+(i+2)+'</button>').join('')+'</div><div class="notice">کارت‌ها لمسی هستند؛ لمس کن تا انتخاب شوند.</div>'}
+function rps(){return '<h3>انتخابت را بزن</h3><div class="actions"><button class="cta" onclick="rpsPlay(\'سنگ\')">✊ سنگ</button><button class="cta" onclick="rpsPlay(\'کاغذ\')">✋ کاغذ</button><button class="cta" onclick="rpsPlay(\'قیچی\')">✌️ قیچی</button></div><div id="rpsResult" class="notice">منتظر انتخاب...</div>'}
+function rpsPlay(x){let a=['سنگ','کاغذ','قیچی'][Math.floor(Math.random()*3)];let res=x==a?'مساوی!':((x=='سنگ'&&a=='قیچی')||(x=='کاغذ'&&a=='سنگ')||(x=='قیچی'&&a=='کاغذ'))?'بردی!':'باختی!';rpsResult.textContent='حریف: '+a+' — '+res}
+function chess(){let pieces=['♜','♞','♝','♛','♚','♝','♞','♜'];return '<div class="notice">صفحه شطرنج نمایشی؛ منطق کامل حرکت مهره‌ها در مرحله بعد اضافه می‌شود.</div><div style="display:grid;grid-template-columns:repeat(8,1fr);max-width:440px;margin:auto">'+Array(64).fill(0).map((_,i)=>'<button style="aspect-ratio:1;background:'+((Math.floor(i/8)+i)%2?'#6f78a0':'#d6d8e4')+';color:#111;font-size:clamp(20px,7vw,36px)" onclick="alert(\'خانه '+(i+1)+'\')">'+(i<8?pieces[i]:i>=56?pieces[i-56]:'')+'</button>').join('')+'</div>'}
+function sendMsg(){let x=msg.value.trim();if(!x)return;msgs.innerHTML+='<div>شما: '+x+'</div>';msg.value='';msgs.scrollTop=msgs.scrollHeight}
+function closeModal(){modal.classList.remove('show');t=['','','','','','','','','']}
+renderFilters();renderGames();renderRooms();
+</script>
+
+<script>
+/* ===== GAME WORLD ONLINE v2 ===== */
+let socket=null,myId=null,onlineRoom=null,reconnectTimer=null,reconnectDelay=1000,chatHistory=[],lastLatency=null,pingTimer=null;
+const playerNameEl=document.getElementById('playerName');
+const profileNameEl=document.getElementById('profileName');
+const profileAvatarEl=document.getElementById('profileAvatar');
+let gwAccountId=localStorage.getItem('gw_account_id')||'';
+let gwProfile={name:localStorage.getItem('gw_player_name')||'بازیکن',avatar:localStorage.getItem('gw_avatar')||''};
+playerNameEl.value=gwProfile.name;
+function renderProfile(){ profileNameEl.textContent=gwProfile.name||'بازیکن'; if(gwProfile.avatar){profileAvatarEl.innerHTML='<img src="'+escapeHtml(gwProfile.avatar)+'" style="width:54px;height:54px;border-radius:50%;object-fit:cover">'} else profileAvatarEl.textContent=(gwProfile.name||'بازیکن').slice(0,1); playerNameEl.value=gwProfile.name; }
+function editProfile(){ const n=prompt('نام نمایشی را وارد کن:',gwProfile.name||'بازیکن'); if(n===null)return; const a=prompt('لینک عکس پروفایل را وارد کن (اختیاری):',gwProfile.avatar||''); gwProfile.name=(n.trim().slice(0,24)||'بازیکن'); gwProfile.avatar=a.trim().slice(0,500); localStorage.setItem('gw_player_name',gwProfile.name);localStorage.setItem('gw_avatar',gwProfile.avatar);renderProfile(); syncProfile(); }
+function myName(){return gwProfile.name||'بازیکن'}
+function syncProfile(){ if(socket&&socket.readyState===1) socket.send(JSON.stringify({type:'profile_update',accountId:gwAccountId,name:gwProfile.name,avatar:gwProfile.avatar})); }
+renderProfile();
+function status(text){const el=document.getElementById('serverNotice');if(el)el.textContent=text}
+function connectOnline(){
+  if(socket&&socket.readyState===1)return;
+  const proto=location.protocol==='https:'?'wss':'ws';
+  socket=new WebSocket(proto+'://'+location.host);
+  window.onlineSocket=socket; window.ws=socket;
+  socket.onopen=()=>{reconnectDelay=1000;status('🟢 آنلاین — اتصال واقعی به سرور برقرار است');clearInterval(pingTimer);pingTimer=setInterval(()=>{if(socket&&socket.readyState===1)socket.send(JSON.stringify({type:'ping',t:Date.now()}));},5000);status('🟢 آنلاین — اتصال واقعی به سرور برقرار است');};
+  socket.onerror=()=>status('⚠️ خطای ارتباط با سرور');
+  socket.onclose=()=>{window.onlineSocket=null; window.ws=null; clearInterval(pingTimer); pingTimer=null; lastLatency=null; status('🔴 اتصال قطع شد — تلاش برای اتصال دوباره...');clearTimeout(reconnectTimer);reconnectTimer=setTimeout(connectOnline,reconnectDelay);reconnectDelay=Math.min(reconnectDelay*2,10000)};
+  socket.onmessage=e=>handleOnline(JSON.parse(e.data));
+}
+function sendOnline(type,data={}){if(!socket||socket.readyState!==1){status('🔴 هنوز به سرور وصل نیستی.');return false}socket.send(JSON.stringify({type,name:myName(),...data}));return true}
+function handleOnline(m){
+  if(m.type==='welcome'){myId=m.id; syncProfile();} else if(m.type==='mafia_role'){mafiaRole=m.role||'';} else if(m.type==='pong'){lastLatency=Math.max(0,Date.now()-(Number(m.t)||Date.now()));if(typeof window.gw15Net==='function')window.gw15Net();} else if(m.type==='profile'){gwAccountId=m.profile.id;localStorage.setItem('gw_account_id',gwAccountId);gwProfile.name=m.profile.name||gwProfile.name;gwProfile.avatar=m.profile.avatar||gwProfile.avatar;localStorage.setItem('gw_player_name',gwProfile.name);localStorage.setItem('gw_avatar',gwProfile.avatar);renderProfile();}
+  else if(m.type==='room_list')renderOnlineRooms(m.rooms||[]);
+  else if(m.type==='room_created'||m.type==='room_joined'){onlineRoom=m.room;window.currentOnlineRoomCode=m.room.code;chatHistory=Array.isArray(m.room.chat)?m.room.chat.slice(-50):[];renderOnlineRoom(m.room)}
+  else if(m.type==='room_state'){onlineRoom=m.room;window.currentOnlineRoomCode=m.room.code;if(Array.isArray(m.room.chat))chatHistory=m.room.chat.slice(-50);renderOnlineRoom(m.room)}
+  else if(m.type==='chat'){chatHistory.push(m.item);renderOnlineRoom(onlineRoom,true);if(onlineRoom?.started)showOnlineGame(onlineRoom.game)}
+  else if(m.type==='game_started'){onlineRoom=m.room;renderOnlineRoom(m.room);showOnlineGame(m.room.game)}
+  else if(m.type==='game_launch'){onlineRoom=m.room;window.currentOnlineRoomCode=m.code;renderOnlineRoom(m.room);showOnlineGame(m.game);openUnifiedGame(m.game,m.code)}
+  else if(m.type==='game_state'){if(onlineRoom&&m.code===onlineRoom.code)renderGameState(m)}
+  else if(m.type==='error')alert(m.message||'خطا');
+  if(typeof window.handleOnlineMessage==='function') window.handleOnlineMessage(m);
+}
+function createOnlineRoom(){
+  const roomName=(document.getElementById('roomName').value||'اتاق جدید').trim();
+  const game=document.getElementById('gameSelect').value;
+  const maxMap={'شطرنج':2,'دوز':2,'سنگ کاغذ قیچی':2,'حکم':4,'UNO':8,'مافیا':8,'نقش مخفی':8,'کارت':12};
+  const maxPlayers=maxMap[game]||12;
+  if(sendOnline('create_room',{roomName,game,maxPlayers}))document.getElementById('roomName').value='';
+}
+function joinOnlineRoom(){const code=document.getElementById('roomCode').value.trim().toUpperCase();if(code)sendOnline('join_room',{code})}
+function renderOnlineRooms(list){
+  const box=document.getElementById('roomList');if(!box)return;
+  box.innerHTML=list.length?list.map(r=>{const free=Math.max(0,r.maxPlayers-r.players);const online=Number.isFinite(r.onlinePlayers)?r.onlinePlayers:r.players;return `<div class="room"><b>${escapeHtml(r.name)}</b><small>🎮 ${escapeHtml(r.game)} · 👥 ${r.players}/${r.maxPlayers} · 🟢 ${online} آنلاین${r.started?' · 🔴 در حال بازی':''}</small><small style="display:block;margin-top:5px">کد: ${r.code} · ${free?'جا دارد':'پر است'}</small><button ${r.started||r.players>=r.maxPlayers?'disabled':''} onclick="sendOnline('join_room',{code:'${r.code}'})">${r.started?'در حال بازی':r.players>=r.maxPlayers?'اتاق پر است':'ورود آنلاین'}</button></div>`}).join(''):'<div class="sub">فعلاً اتاق آنلاینی وجود ندارد؛ اولین اتاق را بساز.</div>';
+  document.getElementById('roomCount').textContent=list.length;
+}
+function renderOnlineRoom(r,keepChat=false){
+  if(!r)return;modal.classList.add('show');
+  const isHost=r.hostId===myId;
+  modalContent.innerHTML=`<div class="modalTop"><div class="big">🌐</div><div><h2>${escapeHtml(r.name)}</h2><div class="sub">${escapeHtml(r.game)} · ${r.started?'در حال بازی':'منتظر شروع'}</div></div></div><div class="copyCode">${r.code}</div><button class="mutedBtn" onclick="navigator.clipboard?.writeText('${r.code}');alert('کد اتاق کپی شد')">📋 کپی کد</button><div class="players">${r.players.map(p=>`<span class="player">${p.avatar?'<img src=\"'+escapeHtml(p.avatar)+'\" style=\"width:28px;height:28px;border-radius:50%;vertical-align:middle;object-fit:cover\">':'👤'} ${p.id===r.hostId?'👑 ':''}${escapeHtml(p.name)}</span>`).join('')}</div><div class="actions">${!r.started&&isHost?'<button class="cta" onclick="sendOnline(\'start_game\',{code:\''+r.code+'\'})">🎮 شروع بازی</button>':''}<button class="ghost" onclick="sendOnline('leave_room',{code:'${r.code}'});closeModal()">🚪 خروج</button></div><div class="chat"><div class="msgs" id="onlineMsgs">${chatHistory.map(x=>`<div><b>${escapeHtml(x.name)}:</b> ${escapeHtml(x.message)}</div>`).join('')}</div><div class="chatRow"><input id="onlineMsg" maxlength="300" placeholder="پیام..." onkeydown="if(event.key==='Enter')sendOnlineChat()"><button class="ghost" onclick="sendOnlineChat()">ارسال</button></div></div><div id="onlineGameArea" class="onlineGame"></div>`;
+  const msgs=document.getElementById('onlineMsgs');if(msgs)msgs.scrollTop=msgs.scrollHeight;
+}
+function sendOnlineChat(){const el=document.getElementById('onlineMsg');const x=el?.value.trim();if(!x||!onlineRoom)return;if(sendOnline('chat',{code:onlineRoom.code,message:x}))el.value=''}
+function openUnifiedGame(game,code){
+  window.currentOnlineRoomCode=code;
+  const mini={'حدس کلمه':5,'کوئیز':6,'2048 رقابتی':7,'مین‌یاب':8,'پازل سرعتی':9,'سنگ کاغذ قیچی':10};
+  const arcade={'هدف‌گیری':11,'مسابقه ماشین':12,'مسابقه دویدن':13,'بقا مقابل هیولا':14,'تیر و کمان':15,'دوئل':16,'دفاع قلعه':17,'جمع‌آوری سکه':18,'اشیای مخفی':19,'نقاشی و حدس':20};
+  const social={'گنج‌یابی':21,'ترکیب آیتم‌ها':22,'پادشاه':23,'نقش مخفی':24,'بازی انتخابی':25,'گفت‌وگوی رقابتی':26,'تور روزانه':27,'تاس':28,'تصاحب قلمرو':29,'چالش نهایی':30};
+  if(game==='شطرنج') return window.openChess?.(code);
+  if(game==='حکم') return window.openHokm?.(code);
+  if(game==='UNO') return window.openUno?.(code);
+  if(game==='مافیا'||game==='دوز'||game==='سنگ کاغذ قیچی'||game==='کارت') return;
+  if(mini[game]) return window.openMiniOnline?.(mini[game]);
+  if(arcade[game]) return window.openArcadeOnline?.(arcade[game]);
+  if(social[game]) return window.openSocialOnline?.(social[game]);
+}
+function showOnlineGame(game){const area=document.getElementById('onlineGameArea');if(!area)return;if(game==='دوز')area.innerHTML=ticOnline();else if(game==='سنگ کاغذ قیچی')area.innerHTML=rpsOnline();else if(game==='کارت')area.innerHTML=cardOnline();else if(game==='مافیا')area.innerHTML=mafiaOnline();else area.innerHTML=`<div class="notice">🎮 ${escapeHtml(game)} آماده‌ی اتصال به موتور اختصاصی بازی است. اتاق، بازیکنان، چت و شروع بازی واقعی هستند.</div>`}
+function ticOnline(){return '<h3>دوز آنلاین</h3><div class="notice" id="onlineTurn">منتظر وضعیت بازی...</div><div class="board" id="onlineBoard">'+Array(9).fill(0).map((_,i)=>`<button class="cell" onclick="sendOnline('tic_move',{code:'${onlineRoom.code}',index:${i}})"></button>`).join('')+'</div>'}
+function rpsOnline(){return '<h3>سنگ کاغذ قیچی آنلاین</h3><div class="actions"><button class="cta" onclick="sendOnline(\'rps_choice\',{code:\''+onlineRoom.code+'\',choice:\'سنگ\'})">✊ سنگ</button><button class="cta" onclick="sendOnline(\'rps_choice\',{code:\''+onlineRoom.code+'\',choice:\'کاغذ\'})">✋ کاغذ</button><button class="cta" onclick="sendOnline(\'rps_choice\',{code:\''+onlineRoom.code+'\',choice:\'قیچی\'})">✌️ قیچی</button></div><div class="notice" id="rpsOnlineResult">انتخابت را بزن.</div>'}
+function cardOnline(){return '<h3>کارت آنلاین</h3><div class="notice">هر بازیکن با دکمه زیر یک کارت واقعی از دسته‌ی مشترک می‌کشد.</div><button class="cta" onclick="sendOnline(\'draw_card\',{code:\''+onlineRoom.code+'\'})">🃏 کشیدن کارت</button><div class="cards" id="myCards"></div><div class="notice" id="lastCard">هنوز کارتی کشیده نشده.</div>'}
+let mafiaRole='';
+function mafiaOnline(){return '<h3>🕵️ مافیا آنلاین</h3><div class="notice" id="mafiaRoleBox">نقش در حال دریافت...</div><div class="notice" id="mafiaPhase">منتظر وضعیت بازی...</div><div id="mafiaActions"></div><div class="notice" id="mafiaEvent">—</div><div id="mafiaPlayers"></div>'}
+function mafiaTargets(state){return Object.keys(state.alive||{}).filter(id=>state.alive[id]&&id!==myId).map(id=>{const p=onlineRoom.players.find(x=>x.id===id);return p?`<button class="ghost" onclick="mafiaChoose('${id}')">${escapeHtml(p.name)}</button>`:''}).join('')}
+function mafiaChoose(id){sendOnline('mafia_action',{code:onlineRoom.code,target:id})}
+function mafiaVote(id){sendOnline('mafia_vote',{code:onlineRoom.code,target:id})}
+function renderMafia(m){const s=m.state||{};const role=document.getElementById('mafiaRoleBox');if(role)role.textContent='نقش تو: '+(mafiaRole||'در حال دریافت...');const phase=document.getElementById('mafiaPhase');if(phase)phase.textContent=s.phase==='night'?'🌙 شب '+s.day+' — نقش خودت را انجام بده.':s.phase==='day'?'☀️ روز '+s.day+' — گفت‌وگو و رأی‌گیری.':'🏁 بازی تمام شد';const ev=document.getElementById('mafiaEvent');if(ev)ev.textContent=s.lastEvent||'—';const acts=document.getElementById('mafiaActions');if(acts){if(s.phase==='night'&&s.alive?.[myId]){if(['مافیا','دکتر','کارآگاه'].includes(mafiaRole)){acts.innerHTML='<p>یک هدف را انتخاب کن:</p><div class="actions">'+mafiaTargets(s)+'</div>'}else acts.innerHTML='<div class="notice">این نقش در شب اقدام ندارد.</div>'}else if(s.phase==='day'&&s.alive?.[myId]){acts.innerHTML='<p>برای رأی دادن یک بازیکن را انتخاب کن:</p><div class="actions">'+mafiaTargets(s).replaceAll('mafiaChoose','mafiaVote')+'</div>'}else acts.innerHTML=''}const pl=document.getElementById('mafiaPlayers');if(pl)pl.innerHTML='<div class="players">'+onlineRoom.players.map(p=>`<span class="player">${s.alive?.[p.id]?'🟢':'⚪'} ${escapeHtml(p.name)}</span>`).join('')+'</div>'}
+
+function renderGameState(m){
+  if(m.game==='دوز'){const b=document.querySelectorAll('#onlineBoard .cell');if(!b.length)return;b.forEach((el,i)=>el.textContent=m.state.board[i]);const t=document.getElementById('onlineTurn');if(t)t.textContent=m.state.winner?'🏆 برنده: '+(m.state.winner==='X'?'بازیکن اول':'بازیکن دوم'):m.state.draw?'🤝 مساوی شد':m.turn===myId?'🟢 نوبت توست':'⏳ نوبت حریف است';}
+  if(m.game==='سنگ کاغذ قیچی'&&m.state.result){const q=document.getElementById('rpsOnlineResult');if(q)q.textContent='دور '+m.state.round+' آماده شد. نتیجه برای دو بازیکن ارسال شده است.'}
+  if(m.game==='مافیا'){renderMafia(m)}
+  if(m.game==='کارت'){const h=m.state.hands?.[myId]||[];const box=document.getElementById('myCards');if(box)box.innerHTML=h.map(c=>`<div class="card">${escapeHtml(c)}</div>`).join('');const last=document.getElementById('lastCard');if(last&&m.state.last)last.textContent='آخرین کارت: '+m.state.last.card;}
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.addEventListener('load',connectOnline);
+</script>
+
+<section id="chessGame" class="game-panel" style="display:none">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <h2>♟️ شطرنج آنلاین</h2>
+    <button id="chessBack">بازگشت</button>
+  </div>
+  <div id="chessStatus">در حال اتصال...</div>
+  <div id="chessBoard" class="chess-board" aria-label="صفحه شطرنج"></div>
+  <div id="chessLegend">مهره‌های سفید و سیاه را لمس کن و حرکت بده.</div>
+</section>
+<style>
+.chess-board{width:min(94vw,520px);aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);margin:14px auto;border:4px solid #222;border-radius:10px;overflow:hidden;touch-action:manipulation}
+.chess-cell{display:flex;align-items:center;justify-content:center;font-size:clamp(25px,8vw,52px);user-select:none}
+.chess-cell:nth-child(odd){background:#eee}.chess-cell:nth-child(even){background:#888}
+.chess-cell.sel{outline:4px solid #ffd54a;outline-offset:-4px}
+.game-panel{padding:12px}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+  const glyph={K:'♔',Q:'♕',R:'♖',B:'♗',N:'♘',P:'♙',k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
+  let board=[], turn='white', myColor='spectator', selected=null, chessCode='';
+  function ws(){ return window.onlineSocket || window.ws || null; }
+  function send(o){ const x=ws(); if(x&&x.readyState===1)x.send(JSON.stringify(o)); }
+  window.openChess = function(code){
+    chessCode=(code||window.currentOnlineRoomCode||'').toUpperCase();
+    if(!chessCode){alert('اول وارد یک اتاق آنلاین شو.');return;}
+    const p=document.getElementById('chessGame'); if(p)p.style.display='block';
+    send({type:'chess_join',code:chessCode});
+  };
+  function draw(){
+    const el=document.getElementById('chessBoard'); if(!el)return;
+    el.innerHTML='';
+    board.forEach((row,r)=>row.forEach((piece,c)=>{
+      const b=document.createElement('button'); b.className='chess-cell'+(selected&&selected[0]===r&&selected[1]===c?' sel':'');
+      b.textContent=glyph[piece]||'';
+      b.onclick=()=>tap(r,c); el.appendChild(b);
+    }));
+    const st=document.getElementById('chessStatus');
+    st.textContent='نوبت: '+(turn==='white'?'سفید':'سیاه')+' | شما: '+(myColor==='white'?'سفید':myColor==='black'?'سیاه':'تماشاگر');
+  }
+  function tap(r,c){
+    const piece=board[r]?.[c];
+    if(selected){
+      send({type:'chess_move',code:chessCode,fr:selected[0],fc:selected[1],tr:r,tc:c});
+      selected=null; draw(); return;
+    }
+    if(piece && ((myColor==='white'&&piece===piece.toUpperCase())||(myColor==='black'&&piece===piece.toLowerCase())) && turn===myColor){
+      selected=[r,c]; draw();
+    }
+  }
+  window.addEventListener('load',()=>{
+    const old=window.handleOnlineMessage;
+    window.handleOnlineMessage=function(m){
+      if(old) old(m);
+      if(m.type==='chess_state'){
+        board=m.board; turn=m.turn;
+        const me=m.players||{};
+        const sock=ws();
+        myColor=m.you||'spectator';
+        draw();
+      }
+    };
+    document.getElementById('chessBack')?.addEventListener('click',()=>document.getElementById('chessGame').style.display='none');
+  });
+})();
+</script>
+
+
+<section id="hokmGame" class="game-panel" style="display:none">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+  <h2>🃏 حکم آنلاین</h2><button id="hokmBack">بازگشت</button>
+ </div>
+ <div id="hokmStatus">برای شروع ۴ بازیکن لازم است.</div>
+ <div id="hokmInfo"></div>
+ <div id="hokmPlayers"></div>
+ <div id="hokmHand" class="hokm-hand"></div>
+ <button id="hokmStart">شروع دست</button>
+</section>
+<style>
+.hokm-hand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.hokm-card{width:58px;height:82px;border:1px solid #aaa;border-radius:10px;background:#fff;font-size:19px;box-shadow:0 2px 6px #0002}
+.hokm-card.red{color:#c22}.hokm-card:active{transform:scale(.95)}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+ let code='',hand=[];
+ const send=o=>{const x=window.onlineSocket||window.ws;if(x&&x.readyState===1)x.send(JSON.stringify(o));};
+ window.openHokm=function(c){code=(c||window.currentOnlineRoomCode||'').toUpperCase();if(!code){alert('اول وارد اتاق آنلاین شو.');return;}document.getElementById('hokmGame').style.display='block';send({type:'hokm_join',code,name:localStorage.getItem('gw_player_name')||'بازیکن'});};
+ function render(m){
+  hand=m.hand||[];
+  document.getElementById('hokmStatus').textContent=m.phase==='waiting'?'در انتظار ۴ بازیکن...':m.phase==='finished'?'این دست تمام شد.':'نوبت بازی است.';
+  document.getElementById('hokmInfo').textContent='حکم: '+(m.trump||'—')+' | امتیاز تیم‌ها: '+m.scores[0]+' - '+m.scores[1]+' | برده‌ها: '+m.teamTricks[0]+' - '+m.teamTricks[1];
+  document.getElementById('hokmPlayers').textContent='بازیکنان: '+m.players.map(p=>p.name).join('، ');
+  const el=document.getElementById('hokmHand');el.innerHTML='';
+  hand.forEach((c,i)=>{const b=document.createElement('button');b.className='hokm-card '+((c.suit==='♥'||c.suit==='♦')?'red':'');b.textContent=c.rank+c.suit;b.onclick=()=>send({type:'hokm_play',code,index:i});el.appendChild(b);});
+  document.getElementById('hokmStart').style.display=m.players.length===4&&m.phase==='waiting'?'inline-block':'none';
+ }
+ window.addEventListener('load',()=>{
+  const old=window.handleOnlineMessage;
+  window.handleOnlineMessage=function(m){if(old)old(m);if(m.type==='hokm_state')render(m);};
+  document.getElementById('hokmStart')?.addEventListener('click',()=>send({type:'hokm_start',code}));
+  document.getElementById('hokmBack')?.addEventListener('click',()=>document.getElementById('hokmGame').style.display='none');
+ });
+})();
+</script>
+
+
+<section id="unoGame" class="game-panel" style="display:none">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2>🃏 UNO آنلاین</h2><button id="unoBack">بازگشت</button></div>
+ <div id="unoStatus">در انتظار بازیکنان...</div><div id="unoPlayers"></div>
+ <div id="unoTop" class="uno-top"></div><div id="unoHand" class="uno-hand"></div>
+ <button id="unoDraw">برداشتن کارت</button> <button id="unoStart">شروع بازی</button>
+</section>
+<style>
+.uno-top{display:flex;justify-content:center;margin:16px}.uno-card{width:62px;height:88px;border-radius:12px;border:2px solid #222;background:white;font-weight:700;font-size:20px}.uno-hand{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}.uno-hand .uno-card{width:55px;height:76px}.uno-card.red{background:#e74c3c;color:white}.uno-card.yellow{background:#f1c40f}.uno-card.green{background:#2ecc71;color:white}.uno-card.blue{background:#3498db;color:white}.uno-card.wild{background:#222;color:white}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+ const send=o=>{const x=window.onlineSocket||window.ws;if(x&&x.readyState===1)x.send(JSON.stringify(o));};
+ let code='',hand=[];
+ window.openUno=function(c){code=(c||window.currentOnlineRoomCode||'').toUpperCase();if(!code){alert('اول وارد اتاق شو.');return;}document.getElementById('unoGame').style.display='block';send({type:'uno_join',code,name:localStorage.getItem('gw_player_name')||'بازیکن'});};
+ function render(m){hand=m.hand||[];document.getElementById('unoStatus').textContent=m.phase==='waiting'?'در انتظار شروع...':m.phase==='finished'?'برنده مشخص شد!':'نوبت بازیکن '+(m.turn+1);
+  document.getElementById('unoPlayers').textContent='بازیکنان: '+m.players.map(p=>p.name+' ('+p.count+')').join(' | ');
+  const t=document.getElementById('unoTop');t.innerHTML='';const tb=document.createElement('button');tb.className='uno-card '+m.top.c;tb.textContent=m.top.c==='wild'?'🃏':m.top.n; t.appendChild(tb);
+  const el=document.getElementById('unoHand');el.innerHTML='';hand.forEach((c,i)=>{let b=document.createElement('button');b.className='uno-card '+c.c;b.textContent=c.c==='wild'?'🃏':c.n;b.onclick=()=>send({type:'uno_play',code,index:i});el.appendChild(b)});
+  document.getElementById('unoStart').style.display=m.phase==='waiting'&&m.players.length>=2?'inline-block':'none';
+ }
+ window.addEventListener('load',()=>{const old=window.handleOnlineMessage;window.handleOnlineMessage=function(m){if(old)old(m);if(m.type==='uno_state')render(m)};
+ document.getElementById('unoStart')?.addEventListener('click',()=>send({type:'uno_start',code}));
+ document.getElementById('unoDraw')?.addEventListener('click',()=>send({type:'uno_draw',code}));
+ document.getElementById('unoBack')?.addEventListener('click',()=>document.getElementById('unoGame').style.display='none');});
+})();
+</script>
+
+<section id="futureGames" class="game-panel"><h2>🎮 بازی‌های ۴ تا ۳۰</h2><div class="future-grid"><button class="future-game" onclick="openUno(window.currentOnlineRoomCode)">۴ — 🃏 UNO آنلاین<br><small>کارت، نوبت و امتیاز</small></button><button class="future-game" onclick="openMiniOnline(5)">۵ — 🧠 حدس کلمه<br><small>کلمه مخفی را با حدس حروف پیدا کن</small></button><button class="future-game" onclick="openMiniOnline(6)">۶ — ❓ مسابقه اطلاعات<br><small>سؤال چندگزینه‌ای با امتیاز</small></button><button class="future-game" onclick="openMiniOnline(7)">۷ — 🔢 2048 رقابتی<br><small>بالاترین امتیاز را بساز</small></button><button class="future-game" onclick="openMiniOnline(8)">۸ — 💣 مین‌یاب<br><small>خانه‌های امن را پیدا کن</small></button><button class="future-game" onclick="openMiniOnline(9)">۹ — 🧩 پازل سرعتی<br><small>پازل را سریع‌تر کامل کن</small></button><button class="future-game" onclick="openMiniOnline(10)">۱۰ — ✊ سنگ‌کاغذقیچی<br><small>سه حرکت و امتیاز</small></button><button class="future-game" onclick="openArcadeOnline(11)">۱۱ — 🎯 هدف‌گیری<br><small>هدف‌های متحرک را لمس کن</small></button><button class="future-game" onclick="openArcadeOnline(12)">۱۲ — 🏎️ مسابقه ماشین<br><small>با لمس مسیر را طی کن</small></button><button class="future-game" onclick="openArcadeOnline(13)">۱۳ — 🏃 مسابقه دویدن<br><small>هرچه سریع‌تر دکمه را بزن</small></button><button class="future-game" onclick="openArcadeOnline(14)">۱۴ — 👾 بقا مقابل هیولا<br><small>موج‌های دشمن را پشت سر بگذار</small></button><button class="future-game" onclick="openArcadeOnline(15)">۱۵ — 🏹 تیر و کمان<br><small>هدف‌ها را نشانه بگیر</small></button><button class="future-game" onclick="openArcadeOnline(16)">۱۶ — ⚔️ دوئل<br><small>نبرد نوبتی امتیازی</small></button><button class="future-game" onclick="openArcadeOnline(17)">۱۷ — 🏰 دفاع قلعه<br><small>از قلعه محافظت کن</small></button><button class="future-game" onclick="openArcadeOnline(18)">۱۸ — 🪙 جمع‌آوری سکه<br><small>سکه‌های بیشتر جمع کن</small></button><button class="future-game" onclick="openArcadeOnline(19)">۱۹ — 🔎 اشیای مخفی<br><small>اشیای مشخص‌شده را پیدا کن</small></button><button class="future-game" onclick="openArcadeOnline(20)">۲۰ — 🎨 نقاشی و حدس<br><small>نقاشی کن و حدس بزن</small></button><button class="future-game" onclick="openSocialOnline(21)">۲۱ — 🗺️ گنج‌یابی<br><small>مسیر درست را پیدا کن</small></button><button class="future-game" onclick="openSocialOnline(22)">۲۲ — ⚗️ ترکیب آیتم‌ها<br><small>دو آیتم را ترکیب کن</small></button><button class="future-game" onclick="openSocialOnline(23)">۲۳ — 👑 پادشاه<br><small>قلمرو و امتیاز جمع کن</small></button><button class="future-game" onclick="openSocialOnline(24)">۲۴ — 🎭 نقش مخفی<br><small>نقش خود را پنهان نگه دار</small></button><button class="future-game" onclick="openSocialOnline(25)">۲۵ — 💬 بازی انتخابی<br><small>داستان شاخه‌ای با انتخاب</small></button><button class="future-game" onclick="openSocialOnline(26)">۲۶ — 🗣️ گفت‌وگوی رقابتی<br><small>بهترین پاسخ را انتخاب کن</small></button><button class="future-game" onclick="openSocialOnline(27)">۲۷ — 🏆 تور روزانه<br><small>چالش روزانه امتیازی</small></button><button class="future-game" onclick="openSocialOnline(28)">۲۸ — 🎲 تاس<br><small>تاس بینداز و امتیاز بگیر</small></button><button class="future-game" onclick="openSocialOnline(29)">۲۹ — 🟦 تصاحب قلمرو<br><small>خانه‌های بیشتری تصاحب کن</small></button><button class="future-game" onclick="openSocialOnline(30)">۳۰ — 🔥 چالش نهایی<br><small>ترکیبی از چند مهارت</small></button></div></section>
+<style>.future-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.future-game{padding:14px;border:1px solid #444;border-radius:14px;background:#151515;color:inherit;text-align:right}.future-game small{opacity:.7}.mini-overlay{position:fixed;inset:0;background:#101010;z-index:9999;padding:18px;overflow:auto}.mini-box{max-width:600px;margin:auto}.mini-action{font-size:20px;padding:15px;margin:6px;border-radius:12px}
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+window.openMiniGame=function(n,name){
+ let old=document.getElementById('miniOverlay');if(old)old.remove();
+ const d=document.createElement('div');d.id='miniOverlay';d.className='mini-overlay';
+ d.innerHTML=`<div class="mini-box"><button id="miniBack">← بازگشت</button><h2>بازی ${n} — ${escapeHtml(name)}</h2><p>نسخه لمسی آماده است. امتیاز را با بازی ثبت کن.</p><div id="miniScore">امتیاز: 0</div><div id="miniArea"></div></div>`;
+ document.body.appendChild(d);
+ d.querySelector('#miniBack').addEventListener('click',()=>d.remove());
+ const a=d.querySelector('#miniArea'),s=d.querySelector('#miniScore');let score=0;
+ const setScore=()=>s.textContent='امتیاز: '+score;
+ const makeBtn=(label,points,once=false)=>{const b=document.createElement('button');b.className='mini-action';b.textContent=label;b.addEventListener('click',()=>{if(once&&b.dataset.used)return;b.dataset.used='1';score+=points;setScore();});return b;};
+ if(n===8){a.innerHTML='<p>سه خانه امن را پیدا کن.</p>';[0,1,2,3,4,5,6,7,8].forEach(i=>{const b=document.createElement('button');b.className='mini-action';b.textContent=String(i);b.addEventListener('click',()=>{if(b.dataset.used)return;b.dataset.used='1';const safe=Math.random()>=.25;b.textContent=safe?'✅':'💣';if(safe)score+=10;setScore();});a.appendChild(b);});}
+ else if(n===28){const b=makeBtn('🎲 انداختن تاس',6);b.addEventListener('click',()=>{b.textContent='🎲 '+(1+Math.floor(Math.random()*6));});a.appendChild(b);}
+ else if(n===13){for(let i=0;i<12;i++)a.appendChild(makeBtn('🏃 دویدن!',5));}
+ else if(n===18){for(let i=0;i<12;i++)a.appendChild(makeBtn('🪙 سکه',10));}
+ else {a.appendChild(makeBtn('🎯 حرکت',10));a.appendChild(makeBtn('⚡ حرکت سریع',5));const p=document.createElement('p');p.textContent='این بازی به‌صورت مرحله‌ای تکمیل شده و سیستم امتیاز لمسی آن فعال است.';a.appendChild(p);}
+};
+</script>
+
+
+<section id="miniOnlineGame" class="game-panel" style="display:none">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="miniTitle">بازی آنلاین</h2><button id="miniClose">بازگشت</button></div>
+ <div id="miniStatus"></div><div id="miniPlayers"></div><div id="miniArea2"></div>
+ <button id="miniStartOnline">شروع بازی</button>
+</section>
+<style>
+#miniOnlineGame{position:relative}.mini-choice{display:block;width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #777;background:#181818;color:inherit;font-size:18px}.mini-input{padding:13px;width:100%;border-radius:10px;border:1px solid #777;background:#111;color:inherit;font-size:18px}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini-grid button{aspect-ratio:1;border-radius:12px;font-size:22px}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+ const send=o=>{const x=window.onlineSocket||window.ws;if(x&&x.readyState===1)x.send(JSON.stringify(o));};
+ let game=5,code='',state=null;
+ const names={5:'حدس کلمه آنلاین',6:'مسابقه اطلاعات آنلاین',7:'2048 رقابتی',8:'مین‌یاب آنلاین',9:'پازل سرعتی',10:'سنگ‌کاغذقیچی آنلاین'};
+ window.openMiniOnline=function(n){
+   game=n;code=(window.currentOnlineRoomCode||'').toUpperCase();
+   if(!code){alert('اول وارد اتاق آنلاین شو.');return;}
+   document.getElementById('miniOnlineGame').style.display='block';
+   document.getElementById('miniTitle').textContent=names[n]||'بازی آنلاین';
+   send({type:'mini_join',code,game,name:localStorage.getItem('gw_player_name')||'بازیکن'});
+ };
+ function render(m){
+   state=m;document.getElementById('miniStatus').textContent=m.phase==='waiting'?'آماده شروع':m.phase==='finished'?'مرحله تمام شد':'در حال بازی';
+   document.getElementById('miniPlayers').textContent='بازیکنان: '+m.players.map(p=>p.name+' '+(m.scores[p.id]||0)).join(' | ');
+   const a=document.getElementById('miniArea');a.innerHTML='';
+   if(m.phase==='waiting'){document.getElementById('miniStartOnline').style.display='inline-block';return}
+   document.getElementById('miniStartOnline').style.display='none';
+   if(m.game===5){
+     a.innerHTML='<p>کلمه‌ای را که حدس می‌زنی وارد کن:</p><input id="wordGuess" class="mini-input" placeholder="حدس کلمه"><button class="mini-choice" onclick="sendMiniWord()">ارسال حدس</button><p>تعداد حدس‌ها: '+m.data.guesses.length+'</p>';
+   } else if(m.game===6){
+     a.innerHTML='<h3>'+m.data.q.q+'</h3>'+m.data.q.a.map((x,i)=>'<button class="mini-choice" onclick="sendMiniAction('+i+')">'+x+'</button>').join('');
+   } else if(m.game===7){
+     a.innerHTML='<p>امتیازت را با حرکت‌های عددی بالا ببر.</p><button class="mini-choice" onclick="sendMiniAction(16)">➕ ترکیب ۱۶</button><button class="mini-choice" onclick="sendMiniAction(32)">➕ ترکیب ۳۲</button>';
+   } else if(m.game===8){
+     a.innerHTML='<p>سه خانه را باز کن؛ مراقب مین باش!</p><div class="mini-grid">'+Array.from({length:9},(_,i)=>'<button onclick="sendMiniAction('+i+')">❓</button>').join('')+'</div>';
+   } else if(m.game===9){
+     a.innerHTML='<button class="mini-choice" onclick="sendMiniAction(10)">⚡ حل سریع +۱۰</button>'.repeat(8);
+   } else if(m.game===10){
+     a.innerHTML=['✊ سنگ','📄 کاغذ','✂️ قیچی'].map((x,i)=>'<button class="mini-choice" onclick="sendMiniAction(10)">'+x+'</button>').join('');
+   }
+ }
+ window.sendMiniAction=x=>send({type:'mini_action',code,action:x});
+ window.sendMiniWord=()=>{let v=document.getElementById('wordGuess').value;send({type:'mini_action',code,action:v})};
+ window.addEventListener('load',()=>{
+  const old=window.handleOnlineMessage;window.handleOnlineMessage=function(m){if(old)old(m);if(m.type==='mini_state')render(m)};
+  document.getElementById('miniStartOnline').onclick=()=>send({type:'mini_start',code});
+  document.getElementById('miniClose').onclick=()=>document.getElementById('miniOnlineGame').style.display='none';
+ });
+})();
+</script>
+
+
+<section id="arcadeOnlineGame" class="game-panel" style="display:none">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="arcadeTitle">بازی</h2><button id="arcadeClose">بازگشت</button></div>
+ <div id="arcadeStatus"></div><div id="arcadePlayers"></div><div id="arcadeData"></div>
+ <div id="arcadeArea"></div><button id="arcadeStart">شروع بازی</button>
+</section>
+<style>
+.arcade-btn{display:block;width:100%;padding:16px;margin:9px 0;border:1px solid #777;border-radius:14px;background:#171717;color:inherit;font-size:20px}
+.arcade-big{font-size:55px;text-align:center;padding:25px}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+ const send=o=>{const x=window.onlineSocket||window.ws;if(x&&x.readyState===1)x.send(JSON.stringify(o));};
+ let game=11,code='';
+ const names={11:'هدف‌گیری آنلاین',12:'مسابقه ماشین',13:'مسابقه دویدن',14:'بقا مقابل هیولا',15:'تیر و کمان',16:'دوئل',17:'دفاع قلعه',18:'جمع‌آوری سکه',19:'اشیای مخفی',20:'نقاشی و حدس'};
+ window.openArcadeOnline=function(n){game=n;code=(window.currentOnlineRoomCode||'').toUpperCase();if(!code){alert('اول وارد اتاق آنلاین شو.');return;}document.getElementById('arcadeOnlineGame').style.display='block';document.getElementById('arcadeTitle').textContent=names[n];send({type:'arcade_join',code,game,name:localStorage.getItem('gw_player_name')||'بازیکن'});};
+ function action(v=10){send({type:'arcade_action',code,value:v});}
+ function render(m){
+  document.getElementById('arcadeStatus').textContent=m.phase==='waiting'?'آماده شروع':m.phase==='finished'?'بازی تمام شد':'در حال بازی';
+  document.getElementById('arcadePlayers').textContent='امتیاز: '+m.players.map(p=>p.name+' '+(m.scores[p.id]||0)).join(' | ');
+  document.getElementById('arcadeData').textContent='وضعیت: '+JSON.stringify(m.data);
+  const a=document.getElementById('arcadeArea');a.innerHTML='';
+  document.getElementById('arcadeStart').style.display=m.phase==='waiting'?'inline-block':'none';
+  if(m.phase!=='playing')return;
+  if(m.game===11||m.game===15)a.innerHTML='<div class="arcade-big">🎯</div><button class="arcade-btn" onclick="arcadeAct(10)">هدف را بزن</button>'.repeat(6);
+  else if(m.game===12)a.innerHTML='<div class="arcade-big">🏎️</div><button class="arcade-btn" onclick="arcadeAct(10)">دنده جلو</button><button class="arcade-btn" onclick="arcadeAct(15)">توربو</button>';
+  else if(m.game===13)a.innerHTML='<div class="arcade-big">🏃</div><button class="arcade-btn" onclick="arcadeAct(10)">بدو!</button>'.repeat(10);
+  else if(m.game===14)a.innerHTML='<div class="arcade-big">👾</div><button class="arcade-btn" onclick="arcadeAct(10)">دفاع</button><button class="arcade-btn" onclick="arcadeAct(15)">حمله</button>';
+  else if(m.game===16)a.innerHTML='<button class="arcade-btn" onclick="arcadeAct(20)">⚔️ حمله</button><button class="arcade-btn" onclick="arcadeAct(12)">🛡️ دفاع</button>';
+  else if(m.game===17)a.innerHTML='<div class="arcade-big">🏰</div><button class="arcade-btn" onclick="arcadeAct(10)">🧱 ساخت دفاع</button>';
+  else if(m.game===18)a.innerHTML='<div class="arcade-big">🪙</div><button class="arcade-btn" onclick="arcadeAct(10)">جمع کن</button>'.repeat(10);
+  else if(m.game===19)a.innerHTML='<div class="arcade-big">🔎</div><button class="arcade-btn" onclick="arcadeAct(10)">پیدا کردم!</button>'.repeat(4);
+  else if(m.game===20)a.innerHTML='<div class="arcade-big">🎨</div><button class="arcade-btn" onclick="arcadeAct(25)">نقاشی کامل</button><button class="arcade-btn" onclick="arcadeAct(10)">حدس</button>';
+ }
+ window.arcadeAct=action;
+ window.addEventListener('load',()=>{
+  const old=window.handleOnlineMessage;window.handleOnlineMessage=function(m){if(old)old(m);if(m.type==='arcade_state')render(m)};
+  document.getElementById('arcadeStart').onclick=()=>send({type:'arcade_start',code});
+  document.getElementById('arcadeClose').onclick=()=>document.getElementById('arcadeOnlineGame').style.display='none';
+ });
+})();
+</script>
+
+
+<section id="socialOnlineGame" class="game-panel" style="display:none">
+ <div style="display:flex;justify-content:space-between;align-items:center"><h2 id="socialTitle">بازی آنلاین</h2><button id="socialClose">بازگشت</button></div>
+ <div id="socialStatus"></div><div id="socialPlayers"></div><div id="socialScore"></div><div id="socialArea"></div><button id="socialStart">شروع بازی</button>
+</section>
+<style>
+#socialOnlineGame{padding:18px}.social-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:15px auto}.social-grid button{aspect-ratio:1;border-radius:13px;border:1px solid #666;background:#171717;color:inherit;font-size:24px}.social-btn{display:block;width:100%;padding:15px;margin:8px 0;border-radius:13px;border:1px solid #666;background:#171717;color:inherit;font-size:18px}.social-card{padding:15px;border-radius:14px;background:#ffffff09;border:1px solid #444;margin:10px 0}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+ const send=o=>{const x=window.onlineSocket||window.ws;if(x&&x.readyState===1)x.send(JSON.stringify(o));};
+ let game=21,code='',state=null;
+ const names={21:'گنج‌یابی آنلاین',22:'ترکیب آیتم‌ها آنلاین',23:'پادشاه آنلاین',24:'نقش مخفی آنلاین',25:'بازی انتخابی آنلاین',26:'گفت‌وگوی رقابتی آنلاین',27:'تور روزانه آنلاین',28:'تاس آنلاین',29:'تصاحب قلمرو آنلاین',30:'چالش نهایی آنلاین'};
+ window.openSocialOnline=function(n){game=n;code=(window.currentOnlineRoomCode||'').toUpperCase();if(!code){alert('اول وارد اتاق آنلاین شو.');return;}document.getElementById('socialOnlineGame').style.display='block';document.getElementById('socialTitle').textContent=names[n];send({type:'social_join',code,game,name:localStorage.getItem('gw_player_name')||'بازیکن'});};
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function render(m){state=m;document.getElementById('socialStatus').textContent=m.phase==='waiting'?'آماده شروع':m.phase==='finished'?'🏁 بازی تمام شد':'🎮 مرحله '+(m.round+1);document.getElementById('socialPlayers').textContent='بازیکنان: '+m.players.map(p=>p.name).join(' | ');document.getElementById('socialScore').textContent='امتیاز: '+m.players.map(p=>p.name+' '+(m.scores[p.id]||0)).join(' · ');const a=document.getElementById('socialArea');a.innerHTML='';document.getElementById('socialStart').style.display=m.phase==='waiting'?'inline-block':'none';if(m.phase!=='playing'){if(m.data?.result)a.innerHTML='<div class="social-card">'+esc(m.data.result)+'</div>';return;}
+  if(m.game===21){a.innerHTML='<p>یک خانه را انتخاب کن و گنج را پیدا کن.</p><div class="social-grid">'+Array.from({length:16},(_,i)=>'<button onclick="socialAct('+i+')">❓</button>').join('')+'</div>'}
+  else if(m.game===22){a.innerHTML='<p>ترکیب را انتخاب کن:</p>'+[['🪵 چوب','🪨 سنگ','🛠️ ابزار'],['🌿 گیاه','💧 آب','🧪 معجون'],['🪵 چوب','🌿 گیاه','🏹 کمان']].map(x=>'<button class="social-btn" onclick="socialAct(\''+x[0]+'+'+x[1]+'\')">'+x[0]+' + '+x[1]+' → '+x[2]+'</button>').join('')}
+  else if(m.game===23){a.innerHTML='<div class="social-card">💰 طلا: '+m.data.gold+' | ⚔️ قدرت: '+m.data.power+'</div><button class="social-btn" onclick="socialAct(\'tax\')">💰 مالیات بگیر</button><button class="social-btn" onclick="socialAct(\'build\')">🏰 ساخت‌وساز</button><button class="social-btn" onclick="socialAct(\'train\')">🛡️ آموزش نیرو</button>'}
+  else if(m.game===24){a.innerHTML='<p>نقش هر بازیکن مخفی است. به کسی که فکر می‌کنی جاسوس است رأی بده.</p>'+m.players.map(p=>'<button class="social-btn" onclick="socialAct(\''+p.id+'\')">🎭 رای به '+esc(p.name)+'</button>').join('')}
+  else if(m.game===25){a.innerHTML='<div class="social-card">'+esc(['در مسیر جنگل هستی. راه بعدی را انتخاب کن.','به یک دروازه رسیدی. تصمیم بگیر.','آخرین مرحله را انتخاب کن.'][Math.min(2,m.data.story||0)])+'</div><button class="social-btn" onclick="socialAct(0)">🔎 بررسی بیشتر</button><button class="social-btn" onclick="socialAct(1)">🚶 ادامه مسیر</button><button class="social-btn" onclick="socialAct(2)">🗺️ انتخاب مسیر امن</button>'}
+  else if(m.game===26){a.innerHTML='<div class="social-card">🗣️ '+esc(m.data.prompt)+'</div><button class="social-btn" onclick="socialAct(0)">پیشنهاد اول</button><button class="social-btn" onclick="socialAct(1)">پیشنهاد دوم</button><button class="social-btn" onclick="socialAct(2)">پیشنهاد سوم</button>'}
+  else if(m.game===27){a.innerHTML='<div class="social-card">🏆 چالش روز '+m.data.challenge+'</div><button class="social-btn" onclick="socialAct(5)">⚡ چالش سریع</button><button class="social-btn" onclick="socialAct(10)">🔥 چالش سخت</button>'}
+  else if(m.game===28){a.innerHTML='<div class="social-card">🎲 آخرین تاس: '+(m.data.lastRoll||'—')+'</div><button class="social-btn" onclick="socialAct(1)">🎲 انداختن تاس</button>'}
+  else if(m.game===29){a.innerHTML='<p>خانه‌های بیشتری از قلمرو را تصاحب کن.</p><div class="social-grid" style="grid-template-columns:repeat(3,1fr)">'+m.data.board.map((x,i)=>'<button onclick="socialAct('+i+')">'+(x?(m.players.find(p=>p.id===x)?.name?.slice(0,2)||'👑'):'⬜')+'</button>').join('')+'</div>'}
+  else if(m.game===30){a.innerHTML='<div class="social-card">🔥 چالش '+m.data.challenge+' از '+m.data.rounds+'</div><button class="social-btn" onclick="socialAct(5)">⚡ حرکت سریع</button><button class="social-btn" onclick="socialAct(15)">🔥 حرکت حرفه‌ای</button><button class="social-btn" onclick="socialAct(25)">💎 حرکت ویژه</button>'}
+ }
+ window.socialAct=v=>send({type:'social_action',code,action:v});
+ window.addEventListener('load',()=>{const old=window.handleOnlineMessage;window.handleOnlineMessage=function(m){if(old)old(m);if(m.type==='social_state')render(m)};document.getElementById('socialStart').onclick=()=>send({type:'social_start',code});document.getElementById('socialClose').onclick=()=>document.getElementById('socialOnlineGame').style.display='none';});
+})();
+</script>
+
+<style>
+/* v10 touch-first upgrade */
+:root{--glow:#8b72ff}
+button,.cta,.ghost,.future-game,.room{transition:transform .12s ease,filter .12s ease,box-shadow .12s ease}
+button:active{transform:scale(.97)}
+.future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.future-game{min-height:92px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(145deg,#151a30,#0d1120);padding:12px;text-align:right;box-shadow:0 8px 25px #0003}
+.future-game:hover{filter:brightness(1.12);box-shadow:0 10px 30px #0005}
+.game-hud{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.hud-card{padding:10px;border-radius:14px;background:#ffffff08;border:1px solid var(--line)}
+.touch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:440px;margin:12px auto}.touch-grid button{min-height:60px;border-radius:14px;background:#171c31;border:1px solid #ffffff18;font-size:21px}.touch-grid button:disabled{opacity:.45}
+.big-action{width:100%;padding:18px;border-radius:18px;font-size:20px;background:linear-gradient(135deg,#7c5cff,#00a8d6);margin:8px 0}
+@media(max-width:650px){.future-grid{grid-template-columns:repeat(2,1fr)}.game-hud{grid-template-columns:1fr}.touch-grid{max-width:100%}}
+
+.profilePanel{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid var(--line);padding:10px 12px;border-radius:18px;margin-bottom:12px}.profileImg{width:54px;height:54px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px}.profileInfo{flex:1}.profileInfo b{display:block}.profileActions{display:flex;gap:7px;flex-wrap:wrap}.profileActions input{padding:10px;border-radius:12px;background:#ffffff08;border:1px solid var(--line);color:#fff;max-width:190px}
+</style>
+<script>
+(function(){
+ const send=o=>{const x=window.onlineSocket||window.ws;if(x&&x.readyState===1)x.send(JSON.stringify(o));};
+ const gameNames={21:'گنج‌یابی',22:'ترکیب آیتم‌ها',23:'پادشاه',24:'نقش مخفی',25:'بازی انتخابی',26:'گفت‌وگوی رقابتی',27:'تور روزانه',28:'تاس',29:'تصاحب قلمرو',30:'چالش نهایی'};
+ function code(){return (window.currentOnlineRoomCode||'').toUpperCase()}
+ function openByGame(game){
+   if(!code()){alert('اول وارد یک اتاق آنلاین شو.');return;}
+   if(game==='شطرنج')return window.openChess?.(code());
+   if(game==='حکم')return window.openHokm?.(code());
+   if(game==='UNO')return window.openUno?.(code());
+   if(game==='مافیا'||game==='دوز'||game==='سنگ کاغذ قیچی'||game==='کارت')return; // main room handles these
+   const miniMap={'حدس کلمه':5,'کوئیز':6,'2048 رقابتی':7,'مین‌یاب':8,'پازل سرعتی':9,'سنگ کاغذ قیچی':10};
+   const arcadeMap={'هدف‌گیری':11,'مسابقه ماشین':12,'مسابقه دویدن':13,'بقا مقابل هیولا':14,'تیر و کمان':15,'دوئل':16,'دفاع قلعه':17,'جمع‌آوری سکه':18,'اشیای مخفی':19,'نقاشی و حدس':20};
+   if(miniMap[game]) return window.openMiniOnline?.(miniMap[game]);
+   if(arcadeMap[game]) return window.openArcadeOnline?.(arcadeMap[game]);
+   const n=Object.entries(gameNames).find(([k,v])=>v===game);if(n)return window.openSocialOnline?.(Number(n[0]));
+ }
+ window.showOnlineGame=function(game){
+   if(game==='شطرنج'||game==='حکم'||game==='UNO')return openByGame(game);
+   if(['مافیا','دوز','سنگ کاغذ قیچی','کارت'].includes(game)){const area=document.getElementById('onlineGameArea');if(area)area.innerHTML='<div class="notice">🎮 بازی اصلی آماده است. کنترل‌های بازی همین‌جا نمایش داده می‌شود.</div>'; if(game==='مافیا'){window.mafiaOnline&&window.mafiaOnline();} return;}
+   openByGame(game);
+ };
+ // More capable renderer for mini games 5-10. It works alongside the original network renderer.
+ let miniGame=0,miniCode='';
+ const originalMini=window.openMiniOnline;
+ window.openMiniOnline=function(n){miniGame=n;miniCode=code();if(originalMini)originalMini(n);else{const el=document.getElementById('miniOnlineGame');if(el)el.style.display='block';}send({type:'mini_join',code:miniCode,game:n,name:localStorage.getItem('gw_player_name')||'بازیکن'});};
+ function miniRender(m){if(!m||m.game!==miniGame)return;const a=document.getElementById('miniOnlineArea')||document.getElementById('miniArea');if(!a||m.phase!=='playing')return; if(m.game===7){const b=m.data?.boards?.[m.playerId]||m.data?.boards?.[window.myId]||[];a.innerHTML='<div class="game-hud"><div class="hud-card">🔢 2048 رقابتی</div><div class="hud-card">امتیاز: '+(m.scores?.[m.playerId]||0)+'</div></div><div class="touch-grid" style="grid-template-columns:repeat(4,1fr)">'+(b.flat?b.flat().map(v=>'<button disabled>'+ (v||'·')+'</button>').join(''):'')+'</div><button class="big-action" onclick="miniMove(\'up\')">⬆️</button><div style="display:flex;gap:8px"><button class="big-action" onclick="miniMove(\'right\')">➡️</button><button class="big-action" onclick="miniMove(\'left\')">⬅️</button></div><button class="big-action" onclick="miniMove(\'down\')">⬇️</button>';} }
+ window.miniMove=d=>send({type:'mini_action',code:miniCode,action:d});
+ window.addEventListener('load',()=>{const old=window.handleOnlineMessage;window.handleOnlineMessage=function(m){if(old)old(m);if(m.type==='mini_state')miniRender(m);};});
+ // Upgrade social role visibility: only the player receives their own role.
+ window.addEventListener('load',()=>{const old=window.handleOnlineMessage;window.handleOnlineMessage=function(m){if(old)old(m);if(m.type==='social_state'&&m.game===24){const el=document.getElementById('socialArea');if(el&&m.phase==='playing'&&m.privateRole)el.insertAdjacentHTML('afterbegin','<div class="social-card">🎭 نقش تو: <b>'+String(m.privateRole).replace(/[<>]/g,'')+'</b></div>');}};});
+})();
+</script>
+
+<script id="gameworld-visual-scenes-js">
+(function(){
+ const sceneData=[
+  ['🕵️','مافیا','اجتماعی','شب و روز، نقش‌های مخفی، رأی‌گیری و چت','🌙 🏘️ 🕵️','اتاق شهر','هر بازیکن نقش خودش را دارد.'],
+  ['♟️','شطرنج','فکری','صفحه ۸×۸، نوبت دو نفره و زمان بازی','♟️ ⚔️ ♚','صفحه شطرنج','مهره را لمس کن و خانه مقصد را انتخاب کن.'],
+  ['🃏','حکم','کارت','دست ۱۳تایی، حکم و بردن دست‌ها','🂡 🂱 🂮','میز کارت','کارتت را انتخاب کن و نوبتت را بازی کن.'],
+  ['🎴','UNO','کارت','رنگ، عدد، کارت ویژه و نوبت سریع','🟥 🟨 🟩 🟦','میز UNO','یک کارت مجاز را انتخاب کن.'],
+  ['⭕','دوز','کلاسیک','رقابت ۳×۳ و نوبت دو نفره','⭕ ❌','صفحه ۳×۳','سه مهره را در یک خط قرار بده.'],
+  ['🎨','نقاشی و حدس','اجتماعی','یک نفر می‌کشد و بقیه حدس می‌زنند','🎨 🖌️ 💭','بوم نقاشی','موضوع را حدس بزن و امتیاز بگیر.'],
+  ['🧠','حدس کلمه','فکری','حروف درست را پیدا کن','🔤 🧩','تابلوی کلمه','قبل از تمام شدن فرصت کلمه را کامل کن.'],
+  ['❓','اطلاعات عمومی','فکری','سؤال چندگزینه‌ای و امتیاز رقابتی','❓ 🏆 📚','استیج مسابقه','فقط یک پاسخ درست است.'],
+  ['🔢','2048 رقابتی','کلاسیک','ترکیب خانه‌ها و ثبت رکورد','2️⃣0️⃣4️⃣8️⃣','زمین 4×4','با حرکت‌های لمسی امتیازت را بالا ببر.'],
+  ['💣','مین‌یاب','فکری','خانه‌های امن را باز کن و مین‌ها را پیدا نکن','💣 🔎 🟩','میدان مین','با احتیاط خانه‌ها را لمس کن.'],
+  ['🧩','پازل سرعتی','فکری','پازل را در کمترین زمان کامل کن','🧩 ⏱️','میز پازل','زمان باقی‌مانده روی صفحه است.'],
+  ['✊','سنگ کاغذ قیچی','کلاسیک','دوئل سریع هم‌زمان','✊ ✋ ✌️','میدان دوئل','حرکتت را انتخاب کن و نتیجه را ببین.'],
+  ['🎯','هدف‌گیری','مهارتی','هدف‌ها را سریع لمس کن','🎯 🔴 🟡','میدان تیراندازی','هر هدف امتیاز خودش را دارد.'],
+  ['🏎️','مسابقه ماشین','رقابتی','مسیر، سرعت و توربو','🏎️ 🛣️ ⚡','پیست مسابقه','سرعت را با لمس کنترل کن.'],
+  ['🏃','مسابقه دویدن','مهارتی','واکنش سریع و عبور از مسیر','🏃 🏁','پیست دویدن','هرچه سریع‌تر حرکت کن.'],
+  ['🧟','بقای هیولا','بقا','موج‌های دشمن و دفاع تیمی','🧟 🌲 🛡️','جنگل مه‌آلود','در برابر موج بعدی آماده شو.'],
+  ['🏹','تیر و کمان','مهارتی','هدف‌گیری و ثبت امتیاز','🏹 🎯','میدان کمان','زاویه و زمان را تنظیم کن.'],
+  ['⚔️','دوئل','رقابتی','حمله و دفاع نوبتی','⚔️ 🛡️','آرنا','در هر نوبت یک حرکت انتخاب کن.'],
+  ['🏰','دفاع قلعه','استراتژی','دفاع، منابع و موج دشمن','🏰 🧱','قلعه','دفاعت را قبل از موج بعدی بساز.'],
+  ['🪙','جمع‌آوری سکه','مهارتی','جمع‌کردن سکه در زمان محدود','🪙 🪙 🏃','میدان سکه','سکه‌های بیشتر یعنی امتیاز بیشتر.'],
+  ['🔎','اشیای مخفی','فکری','پیدا کردن اشیای مشخص‌شده','🔎 🗝️ 📜','اتاق جست‌وجو','شیء خواسته‌شده را پیدا کن.'],
+  ['🗺️','گنج‌یابی','ماجراجویی','سرنخ‌ها و انتخاب مسیر','🗺️ 🧭 💎','نقشه گنج','خانه‌های مسیر را یکی‌یکی بررسی کن.'],
+  ['🧪','ترکیب آیتم‌ها','خلاقانه','ترکیب مواد و ساخت آیتم جدید','🧪 🌿 ⚗️','آزمایشگاه','دو ماده را انتخاب و ترکیب کن.'],
+  ['👑','پادشاهی','استراتژی','طلا، نیرو و قلمرو','👑 🏰 🪙','قلمرو پادشاه','منابع را مدیریت کن.'],
+  ['🎭','نقش مخفی','اجتماعی','نقش خودت را پنهان و دیگران را تحلیل کن','🎭 👤 ❓','تالار نقش‌ها','به بازیکنان مشکوک توجه کن.'],
+  ['💬','بازی انتخابی','اجتماعی','داستان شاخه‌ای با انتخاب‌های مختلف','💬 🌲 🚪','صحنه داستان','انتخاب تو مسیر بعدی را تغییر می‌دهد.'],
+  ['🗣️','گفت‌وگوی رقابتی','اجتماعی','پاسخ و امتیاز اجتماعی','🗣️ 💭 🏆','میز گفتگو','یکی از پاسخ‌ها را انتخاب کن.'],
+  ['🏆','تور روزانه','رقابتی','ماموریت روزانه و جدول امتیاز','🏆 📅 ⚡','استیج روزانه','امروز یک مأموریت ویژه داری.'],
+  ['🎲','تاس‌سلطان','کلاسیک','پرتاب تاس و جمع امتیاز','🎲 🎲 🏆','میز تاس','تاس را بینداز و نتیجه را ثبت کن.'],
+  ['🌍','تصاحب قلمرو','استراتژی','گسترش خانه‌های قلمرو','🌍 🟦 🟥','نقشه قلمرو','یک خانه را برای خودت تصاحب کن.'],
+  ['🔥','چالش نهایی','رقابتی','چند مرحله پشت سر هم','🔥 🏆 ⚡','آرِنای نهایی','مرحله فعلی را با بهترین امتیاز تمام کن.']
+ ];
+ function art(i){
+  if(i===1)return '<div class="scene-stage"><div class="scene-art">🌙 🏘️ 🕵️</div></div>';
+  if(i===2)return '<div class="scene-stage"><div class="scene-map">'+Array.from({length:64},(_,k)=>'<span>'+([0,7,56,63].includes(k)?'♟️':'')+'</span>').join('')+'</div></div>';
+  if([3,4,6].includes(i))return '<div class="scene-stage"><div class="scene-art">'+sceneData[i-1][4]+'</div></div>';
+  if(i===9)return '<div class="scene-stage"><div class="scene-board">'+Array.from({length:16},(_,k)=>'<span>'+([2,5,10,15].includes(k)?[2,4,8,16][k%4]:'')+'</span>').join('')+'</div></div>';
+  if(i===10)return '<div class="scene-stage"><div class="scene-map">'+Array.from({length:25},(_,k)=>'<span>'+([3,11,18].includes(k)?'💣':'')+'</span>').join('')+'</div></div>';
+  if([13,17].includes(i))return '<div class="scene-stage"><div class="scene-targets">'+Array.from({length:6},()=>'<span>🎯</span>').join('')+'</div></div>';
+  if(i===14)return '<div class="scene-stage"><div class="scene-road"></div></div>';
+  if(i===16)return '<div class="scene-stage"><div class="scene-forest">🌲 🧟 🌲</div></div>';
+  if(i===19)return '<div class="scene-stage"><div class="scene-castle">🏰 🛡️ 🏰</div></div>';
+  if(i===20)return '<div class="scene-stage"><div class="scene-art">🪙 🪙 🪙</div></div>';
+  if(i===21)return '<div class="scene-stage"><div class="scene-art">🔎 🗝️ 📜</div></div>';
+  if(i===22)return '<div class="scene-stage"><div class="scene-art">🗺️ 🧭 💎</div></div>';
+  if(i===29)return '<div class="scene-stage"><div class="scene-territory">'+Array.from({length:25},(_,k)=>'<span>'+([6,12,18].includes(k)?'👑':'')+'</span>').join('')+'</div></div>';
+  return '<div class="scene-stage"><div class="scene-art">'+sceneData[i-1][4]+'</div></div>';
+ }
+ window.renderGameScene=function(i){
+  const g=sceneData[i]; if(!g)return;
+  const roomSelect=document.getElementById('gameSelect'); if(roomSelect){roomSelect.value=g[1];}
+  const players=['👤 شما','🟢 بازیکن ۲','⚪ بازیکن ۳','⚪ بازیکن ۴'];
+  modal.classList.add('show');
+  modalContent.innerHTML='<div class="scene"><div class="scene-head"><div class="scene-title"><div class="scene-icon">'+g[0]+'</div><div><h2>'+g[1]+'</h2><div class="scene-sub">'+g[2]+' · '+g[3]+'</div></div></div><button class="ghost scene-close" onclick="closeModal()">×</button></div><div class="scene-body">'+art(i+1)+'<div class="scene-grid"><div class="scene-card"><b>🎯 هدف</b><span>'+g[6]+'</span></div><div class="scene-card"><b>⏱️ وضعیت</b><span>آماده ورود به اتاق</span></div></div><div class="scene-card" style="margin-top:9px"><b>👥 بازیکنان</b><div class="scene-players">'+players.map(x=>'<span class="scene-player">'+x+'</span>').join('')+'</div></div><div class="scene-card" style="margin-top:9px"><b>پیشرفت مرحله</b><div class="scene-progress"><i></i></div></div><div class="scene-note">'+g[6]+'<br>برای بازی با بازیکنان واقعی، از اتاق آنلاین همین بازی وارد شو.</div><div class="scene-actions"><button class="cta" onclick="closeModal();document.getElementById(\'rooms\').scrollIntoView({behavior:\'smooth\'});setTimeout(()=>document.getElementById(\'gameSelect\')?.focus(),350)">🌐 ورود به اتاق آنلاین</button><button class="ghost" onclick="closeModal()">بازگشت</button></div></div></div>';
+ }
+ const oldShow=window.showGame;
+ window.showGame=function(i){renderGameScene(i)};
+})();
+
+/* ===== Missions / progression layer ===== */
+const GW_MISSIONS=[
+ {id:'play',icon:'🎮',title:'یک بازی انجام بده',desc:'یک بازی را تا پایان ادامه بده',goal:1,xp:80,coin:20},
+ {id:'room',icon:'🏠',title:'اتاق بساز یا وارد شو',desc:'یک اتاق آنلاین را تجربه کن',goal:1,xp:60,coin:15},
+ {id:'chat',icon:'💬',title:'با بازیکنان حرف بزن',desc:'یک پیام در چت اتاق بفرست',goal:1,xp:40,coin:10},
+ {id:'three',icon:'🔥',title:'سه حرکت انجام بده',desc:'در بازی فعلی سه حرکت ثبت کن',goal:3,xp:100,coin:30}
+];
+let gwProgress=JSON.parse(localStorage.getItem('gw_missions')||'{}');
+let gwRewarded=localStorage.getItem('gw_daily_reward')||'';
+function gwDay(){return new Date().toISOString().slice(0,10)}
+function renderMissions(){const el=document.getElementById('missionList');if(!el)return;el.innerHTML=GW_MISSIONS.map(m=>{let p=Math.min(m.goal,Number(gwProgress[m.id]||0)),done=p>=m.goal;return `<div class="mission"><div class="mi">${m.icon}</div><div><b>${m.title}</b><small>${m.desc}</small><progress value="${p}" max="${m.goal}"></progress></div><span class="questBadge">${done?'✓ انجام شد':p+'/'+m.goal}</span></div>`}).join('');updateGWStats()}
+function bumpMission(id,n=1){gwProgress[id]=Math.min((gwProgress[id]||0)+n,GW_MISSIONS.find(x=>x.id===id)?.goal||999);localStorage.setItem('gw_missions',JSON.stringify(gwProgress));renderMissions();}
+function updateGWStats(){const xp=Number(localStorage.getItem('gw_xp')||680),coins=Number(localStorage.getItem('gw_coins')||240),level=12+Math.floor(Math.max(0,xp-680)/1000),within=xp%1000;document.getElementById('gwXP').textContent=xp;document.getElementById('gwCoins').textContent=coins;document.getElementById('gwLevel').textContent=level;document.getElementById('gwXPBar').style.width=Math.max(4,within/10)+'%';document.getElementById('gwStreak').textContent=(Number(localStorage.getItem('gw_streak')||3))+'🔥'}
+function claimDailyMission(){const d=gwDay();if(gwRewarded===d){gwToast('پاداش امروز قبلاً دریافت شده 🎁');return}gwRewarded=d;localStorage.setItem('gw_daily_reward',d);localStorage.setItem('gw_coins',Number(localStorage.getItem('gw_coins')||240)+50);localStorage.setItem('gw_xp',Number(localStorage.getItem('gw_xp')||680)+100);localStorage.setItem('gw_streak',Number(localStorage.getItem('gw_streak')||3)+1);updateGWStats();gwToast('+100 XP و +50 سکه دریافت شد!');}
+function gwToast(t){let e=document.getElementById('gwToast3');if(!e){e=document.createElement('div');e.id='gwToast';e.className='toastGW';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');clearTimeout(window.gwToastTimer);window.gwToastTimer=setTimeout(()=>e.classList.remove('show'),2200)}
+const _showGame=window.showGame;
+window.showGame=function(i){bumpMission('play',1);return _showGame(i)};
+setTimeout(renderMissions,50);
+
+/* ===== Progression polish: activity + achievements + continue ===== */
+const GW_ACTIVITY=[
+ {i:'🎮',t:'آخرین بازی بازشده',d:'ادامه‌ی آخرین تجربه‌ی بازی',time:'همین حالا'},
+ {i:'🎯',t:'مأموریت روزانه',d:'پیشرفت مأموریت‌ها را بررسی کن',time:'امروز'},
+ {i:'🏠',t:'اتاق آنلاین',d:'با بازیکنان واقعی وارد رقابت شو',time:'امروز'}
+];
+const GW_ACH=[
+ {i:'🌟',t:'شروع‌کننده',d:'اولین بازی را باز کن',done:()=>Number(localStorage.getItem('gw_played')||0)>=1},
+ {i:'💬',t:'هم‌تیمی',d:'یک پیام در اتاق بفرست',done:()=>Number((JSON.parse(localStorage.getItem('gw_missions')||'{}')).chat||0)>=1},
+ {i:'🔥',t:'پیوسته',d:'زنجیره‌ی ۵ روزه بساز',done:()=>Number(localStorage.getItem('gw_streak')||3)>=5}
+];
+function renderPolishHub(){
+ const a=document.getElementById('activityList'); if(a)a.innerHTML=GW_ACTIVITY.map(x=>`<div class="activityItem"><div class="activityIcon">${x.i}</div><div class="activityText"><b>${x.t}</b><small>${x.d}</small></div><span class="activityTime">${x.time}</span></div>`).join('');
+ const e=document.getElementById('achievementMini'); if(e)e.innerHTML=GW_ACH.map(x=>`<div class="achMini"><div class="achIcon">${x.i}</div><div><b>${x.t}</b><small>${x.d}</small></div><span class="achDone">${x.done()?'✓':'قفل'}</span></div>`).join('');
+}
+const _oldBumpMission=window.bumpMission;
+if(typeof _oldBumpMission==='function'){window.bumpMission=function(id,n=1){if(id==='play')localStorage.setItem('gw_played',Number(localStorage.getItem('gw_played')||0)+n);const r=_oldBumpMission(id,n);renderPolishHub();return r;};}
+setTimeout(renderPolishHub,80);
+
+</script>
+
+<style id="gameworld-visual-scenes">
+.scene{background:radial-gradient(circle at 50% 0%,#26335c 0,#11162a 42%,#080b15 100%);border:1px solid #ffffff18;border-radius:24px;overflow:hidden;box-shadow:0 25px 70px #0008}.scene-head{padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffff08}.scene-title{display:flex;align-items:center;gap:12px}.scene-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:32px;background:linear-gradient(145deg,#7c5cff55,#00d4ff22);border:1px solid #ffffff18}.scene h2{margin:0}.scene-sub{color:#aeb6d0;font-size:13px;margin-top:3px}.scene-body{padding:16px}.scene-stage{min-height:220px;border-radius:20px;border:1px solid #ffffff12;background:linear-gradient(180deg,#18213b,#0b1020);position:relative;overflow:hidden;display:grid;place-items:center;margin:12px 0}.scene-stage:before{content:"";position:absolute;inset:auto -10% -40px;height:120px;background:radial-gradient(ellipse,#5d6aa944,transparent 65%)}.scene-art{position:relative;z-index:1;text-align:center;font-size:76px;filter:drop-shadow(0 15px 20px #0008)}.scene-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.scene-card{background:#ffffff07;border:1px solid #ffffff12;border-radius:15px;padding:11px}.scene-card b{display:block;margin-bottom:4px}.scene-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.scene-actions button{min-height:48px}.scene-progress{height:8px;background:#ffffff0b;border-radius:99px;overflow:hidden;margin-top:8px}.scene-progress i{display:block;height:100%;width:45%;background:linear-gradient(90deg,#7c5cff,#22d3ee)}.scene-players{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.scene-player{padding:7px 10px;border-radius:999px;background:#ffffff09;border:1px solid #ffffff12;font-size:12px}.scene-note{margin-top:10px;padding:11px;border-radius:14px;background:#7c5cff12;border:1px solid #7c5cff2c;color:#d9d4ff;line-height:1.8}.scene-map{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(360px,90%)}.scene-map span{aspect-ratio:1;border-radius:10px;background:#ffffff09;border:1px solid #ffffff12;display:grid;place-items:center;font-size:24px}.scene-board{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:min(360px,90%)}.scene-board span{aspect-ratio:1;border-radius:12px;background:#ffffff09;border:1px solid #ffffff14;display:grid;place-items:center;font-weight:800}.scene-road{width:88%;height:180px;border-radius:30px;background:repeating-linear-gradient(90deg,#242b3e 0 34px,#1b2130 34px 68px);border:4px solid #ffffff12;position:relative}.scene-road:after{content:"🏎️";position:absolute;left:42%;bottom:24px;font-size:48px}.scene-targets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:85%}.scene-targets span{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 10%,#f66 11% 35%,#111 36% 100%);display:grid;place-items:center;font-size:0}.scene-forest{width:90%;height:190px;border-radius:22px;background:linear-gradient(180deg,#152b2b,#071412);display:grid;place-items:center;font-size:75px}.scene-castle{width:90%;display:flex;justify-content:space-around;align-items:end;font-size:70px}.scene-territory{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(360px,90%)}.scene-territory span{aspect-ratio:1;border-radius:7px;background:#1a2640;border:1px solid #ffffff15;display:grid;place-items:center}.scene-story{max-width:480px;text-align:center;line-height:1.9}.scene-close{min-width:42px!important;padding:8px 12px!important}.scene-badge{padding:6px 9px;border-radius:999px;background:#00d4ff12;border:1px solid #00d4ff25;color:#9cecff;font-size:11px}
+@media(max-width:520px){.scene-grid,.scene-actions{grid-template-columns:1fr}.scene-body{padding:12px}.scene-art{font-size:62px}.scene-stage{min-height:205px}}
+</style>
+<script id="gw-pass3-script">(()=>{
+const ready=()=>{
+ const root=document.body;if(!root)return;
+ if(document.getElementById('gwLiveBar'))return;
+ const bar=document.createElement('div');bar.id='gwLiveBar';bar.className='gw-livebar';bar.innerHTML='<div style="display:flex;align-items:center;gap:8px"><span id="gwPulse" class="gw-pulse"></span><b>دنیای بازی</b><span id="gwOnlineTxt" style="opacity:.72">آماده</span></div><div id="gwClock" style="opacity:.72">--:--</div>';
+ root.prepend(bar);
+ const quick=document.createElement('div');quick.className='gw-section';quick.innerHTML='<h3>⚡ دسترسی سریع</h3><div class="gw-quick"><button data-gw="games">🎮 بازی‌ها</button><button data-gw="missions">🎯 مأموریت</button><button data-gw="profile">👤 پروفایل</button></div>';
+ const anchor=[...root.querySelectorAll('h2,h3,button')].find(e=>/مأموریت|Mission|بازی|Games/i.test(e.textContent||'')); if(anchor&&anchor.parentElement) anchor.parentElement.before(quick); else bar.after(quick);
+ quick.querySelectorAll('button').forEach(b=>b.onclick=()=>{const q=b.dataset.gw;let target=[...document.querySelectorAll('section,div,button,h2,h3')].find(e=>{const t=(e.textContent||'').trim();return q==='missions'?/مأموریت|mission/i.test(t):q==='profile'?/پروفایل|profile/i.test(t):/بازی|games/i.test(t)});if(target){target.scrollIntoView({behavior:'smooth',block:'start'});(typeof window.gwToast==='function'?window.gwToast:toast)('باز شد: '+b.textContent)}});
+ setInterval(()=>{const d=new Date();document.getElementById('gwClock').textContent=d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});},1000);
+ const p=document.getElementById('gwPulse');setInterval(()=>{const online=window.onlineSocket&&window.onlineSocket.readyState===1;p.classList.toggle('off',!online);document.getElementById('gwOnlineTxt').textContent=online?'آنلاین':'حالت محلی';},1500);
+};
+function toast(msg){const e=document.getElementById('gwToast3');if(!e)return;e.textContent=msg;e.classList.add('show');clearTimeout(window._gwtt);window._gwtt=setTimeout(()=>e.classList.remove('show'),1800)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
+})();</script>
+<style>
+.gw-chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;border-radius:999px;padding:9px 13px;white-space:nowrap;font:inherit;transition:.2s;touch-action:manipulation}.gw-chip:active{transform:scale(.96)}
+@media(max-width:520px){#gwQuickPanel{margin:0 -2px}.gw-chip{font-size:13px;padding:8px 11px}}
+</style>
+<script>
+(function(){
+ const navMap={games:['#games','#gameGrid','.games'],missions:['#missions','#missionPanel','.missions'],profile:['#profile','#profilePanel','.profile'],shop:['#shop','#shopPanel','.shop']};
+ document.querySelectorAll('[data-gw-nav]').forEach(b=>b.addEventListener('click',()=>{
+   const targets=navMap[b.dataset.gwNav]||[];
+   const el=targets.map(x=>document.querySelector(x)).find(Boolean);
+   if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+})();
+</script>
+<section id="gwWorldMap" class="gw-world-map" aria-label="نقشه دنیای بازی">
+  <div class="gw-map-head"><div><span class="gw-eyebrow">GAMEWORLD</span><h2>🗺️ نقشه دنیای بازی</h2><p>هر منطقه چند سبک بازی دارد؛ وارد یک منطقه شو و بازی بعدی را سریع پیدا کن.</p></div><div class="gw-map-stat"><b id="gwMapProgress">0%</b><span>پیشرفت جهان</span></div></div>
+  <div class="gw-map-grid">
+    <button class="gw-zone" data-zone="strategy"><span>♟️</span><b>سرزمین استراتژی</b><small>شطرنج • حکم • مافیا</small><i>ورود</i></button>
+    <button class="gw-zone" data-zone="arcade"><span>⚡</span><b>منطقه سرعت</b><small>مسابقه • دویدن • 2048</small><i>ورود</i></button>
+    <button class="gw-zone" data-zone="battle"><span>⚔️</span><b>میدان نبرد</b><small>دوئل • تیراندازی • کمان</small><i>ورود</i></button>
+    <button class="gw-zone" data-zone="mystery"><span>🔎</span><b>جزیره رازها</b><small>حدس کلمه • مین‌یاب • گنج</small><i>ورود</i></button>
+    <button class="gw-zone" data-zone="social"><span>💬</span><b>شهر بازیکنان</b><small>چت • اتاق • Draw & Guess</small><i>ورود</i></button>
+    <button class="gw-zone" data-zone="territory"><span>🏰</span><b>قلمرو فرمانروایی</b><small>دفاع قلعه • قلمرو • سکه</small><i>ورود</i></button>
+  </div>
+  <div class="gw-map-tip" id="gwMapTip">یک منطقه را لمس کن تا بازی‌های مرتبط برجسته شوند.</div>
+</section>
+<script>
+(function(){
+ const map={
+ strategy:['Chess','Hokm','Mafia'], arcade:['2048','Car Racing','Running Race'], battle:['Duel','Target Shooting','Bow and Arrow'],
+ mystery:['Guess the Word','Minesweeper','Treasure Hunt'], social:['Draw & Guess','UNO','Mafia'], territory:['Castle Defense','Territory Capture','Coin Rush']
+ };
+ const zones=[...document.querySelectorAll('.gw-zone')], tip=document.getElementById('gwMapTip'), grid=document.querySelector('#gameGrid')||document.querySelector('.games')||document.body;
+ const cards=[...document.querySelectorAll('[data-game], .game-card, .game')];
+ function focusZone(key){
+   zones.forEach(z=>z.classList.toggle('active',z.dataset.zone===key));
+   const names=map[key]||[]; let hit=0;
+   cards.forEach(c=>{const t=(c.textContent||'').toLowerCase();const ok=names.some(n=>t.includes(n.toLowerCase()));c.classList.toggle('gw-map-focus',ok);if(ok)hit++});
+   tip.textContent=hit?`✨ ${hit} بازی مرتبط پیدا شد؛ با لمس کارت وارد بازی شو.`:`🎮 این منطقه آماده است؛ از بخش بازی‌ها انتخاب کن.`;
+ }
+ zones.forEach(z=>z.addEventListener('click',()=>focusZone(z.dataset.zone)));
+ const done=Number(localStorage.getItem('gw_play_count')||0), progress=Math.min(100,Math.round(done/20*100));
+ const el=document.getElementById('gwMapProgress');if(el)el.textContent=progress+'%';
+})();
+</script>
+<style>
+.gw-world-map{margin:18px 0;padding:20px;border-radius:26px;background:linear-gradient(145deg,rgba(20,25,45,.96),rgba(9,12,25,.96));border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden;position:relative}
+.gw-map-head{display:flex;justify-content:space-between;gap:15px;align-items:center}.gw-eyebrow{font-size:11px;letter-spacing:3px;opacity:.55}.gw-map-head h2{margin:5px 0}.gw-map-head p{margin:0;opacity:.68;font-size:13px}.gw-map-stat{min-width:76px;text-align:center;padding:11px;border-radius:18px;background:rgba(255,255,255,.06)}.gw-map-stat b{display:block;font-size:22px}.gw-map-stat span{font-size:10px;opacity:.65}
+.gw-map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.gw-zone{min-height:145px;text-align:right;border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:15px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.025));color:inherit;font:inherit;cursor:pointer;transition:.25s;position:relative;overflow:hidden}.gw-zone:before{content:"";position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.06);left:-25px;top:-25px}.gw-zone span{font-size:31px;display:block;margin-bottom:8px}.gw-zone b{display:block;font-size:15px}.gw-zone small{display:block;opacity:.58;margin-top:5px;font-size:11px}.gw-zone i{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.07);font-size:10px;font-style:normal}.gw-zone:active,.gw-zone.active{transform:translateY(-3px);border-color:rgba(255,255,255,.3);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.gw-map-tip{margin-top:14px;padding:11px 13px;border-radius:15px;background:rgba(255,255,255,.045);font-size:12px;opacity:.78}.gw-map-focus{outline:2px solid rgba(255,255,255,.25);outline-offset:3px}
+@media(max-width:650px){.gw-map-head{align-items:flex-start}.gw-map-grid{grid-template-columns:repeat(2,1fr)}.gw-zone{min-height:132px;padding:12px}.gw-map-head p{max-width:240px}}
+@media(max-width:390px){.gw-map-grid{grid-template-columns:1fr}.gw-map-stat{min-width:64px}}
+</style>
+
+<style id="gwBeautyUpgrade6">
+#gwBeautyUpgrade6{display:none}
+.gw-hero{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:28px;padding:20px;margin:16px 0;background:radial-gradient(circle at 15% 10%,rgba(120,170,255,.20),transparent 35%),radial-gradient(circle at 90% 20%,rgba(205,100,255,.16),transparent 35%),linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 18px 55px rgba(0,0,0,.25)}
+.gw-hero:after{content:"";position:absolute;width:180px;height:180px;right:-70px;bottom:-90px;border-radius:50%;background:rgba(255,255,255,.08);filter:blur(8px)}
+.gw-hero h2{margin:0 0 7px;font-size:clamp(23px,6vw,34px)}
+.gw-hero p{margin:0;opacity:.78;line-height:1.7}
+.gw-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.gw-stat{padding:11px;border-radius:17px;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.09);text-align:center}.gw-stat b{display:block;font-size:18px}.gw-stat small{opacity:.65}
+.gw-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.gw-actions button{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 13px;background:rgba(255,255,255,.08);color:inherit;cursor:pointer}.gw-actions button:active{transform:scale(.97)}
+.gw-section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 2px 10px}.gw-section-title h3{margin:0}.gw-section-title span{font-size:12px;opacity:.58}
+.gw-quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.gw-quick button{min-height:62px;text-align:right;border-radius:18px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.035));color:inherit;padding:12px;box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.gw-quick strong{display:block;font-size:15px}.gw-quick small{display:block;margin-top:4px;opacity:.62}
+.gw-spotlight{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border-radius:20px;padding:14px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(110deg,rgba(255,255,255,.08),rgba(255,255,255,.025));cursor:pointer}.gw-spotlight .icon{font-size:38px}.gw-spotlight h4{margin:0 0 4px}.gw-spotlight p{margin:0;opacity:.62;font-size:12px;line-height:1.6}.gw-bar{height:7px;background:rgba(255,255,255,.09);border-radius:99px;overflow:hidden;margin-top:9px}.gw-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#68a0ff,#c66cff);border-radius:inherit;transition:width .5s ease}
+.gw-fade{animation:gwFade .45s ease both}@keyframes gwFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.gw-stats{grid-template-columns:repeat(2,1fr)}.gw-quick{grid-template-columns:1fr}.gw-hero{padding:16px;border-radius:23px}}
+</style>
+<section id="gwBeautyHome" class="gw-fade">
+  <div class="gw-hero">
+    <h2>✨ به دنیای بازی خوش آمدی</h2>
+    <p>یک مرکز جمع‌وجور برای پیدا کردن بازی، ورود به اتاق و دیدن پیشرفتت.</p>
+    <div class="gw-stats">
+      <div class="gw-stat"><b id="gwBeautyGames">0</b><small>بازی‌های دیده‌شده</small></div>
+      <div class="gw-stat"><b id="gwBeautyFav">0</b><small>علاقه‌مندی</small></div>
+      <div class="gw-stat"><b id="gwBeautyLevel">1</b><small>Level</small></div>
+      <div class="gw-stat"><b id="gwBeautyOnline">●</b><small>وضعیت</small></div>
+    </div>
+    <div class="gw-actions">
+      <button id="gwBeautyScrollGames">🎮 بازی‌ها</button>
+      <button id="gwBeautyScrollMap">🗺️ نقشه</button>
+      <button id="gwBeautyRefresh">↻ تازه‌سازی</button>
+    </div>
+  </div>
+  <div class="gw-section-title"><h3>⚡ دسترسی سریع</h3><span>لمس کن</span></div>
+  <div class="gw-quick">
+    <button data-gw-jump="rooms"><strong>👥 اتاق‌های بازی</strong><small>برای بازی با بازیکن‌های واقعی</small></button>
+    <button data-gw-jump="profile"><strong>👤 پروفایل</strong><small>سطح، XP و دستاوردها</small></button>
+    <button data-gw-jump="shop"><strong>🛍️ فروشگاه</strong><small>آیتم‌ها و پاداش‌ها</small></button>
+    <button data-gw-jump="leaderboard"><strong>🏆 رتبه‌بندی</strong><small>مشاهده پیشرفت رقابتی</small></button>
+  </div>
+  <div class="gw-section-title"><h3>🌟 پیشنهاد امروز</h3><span id="gwBeautyHint">در حال بررسی...</span></div>
+  <div class="gw-spotlight" id="gwBeautySpotlight"><div><h4 id="gwBeautyGameName">GameWorld</h4><p id="gwBeautyGameDesc">یک بازی را از بخش بازی‌ها انتخاب کن.</p><div class="gw-bar"><i id="gwBeautyProgress"></i></div></div><div class="icon">🎲</div></div>
+</section>
+<script>
+(function(){
+ const q=s=>document.querySelector(s), qa=s=>Array.from(document.querySelectorAll(s));
+ function data(){
+   let plays=0,fav=0,level=1;
+   try{plays=Number(localStorage.getItem('gw_play_count')||0);level=Number(localStorage.getItem('gw_level')||1);fav=Number(localStorage.getItem('gw_favorites_count')||0)}catch(e){}
+   const cards=qa('[data-game],.game-card,.game');
+   if(!fav){fav=cards.filter(c=>c.classList.contains('favorite')||c.getAttribute('data-favorite')==='1').length}
+   return {plays,level,fav,cards};
+ }
+ function refresh(){
+   const d=data();
+   q('#gwBeautyGames').textContent=d.plays; q('#gwBeautyFav').textContent=d.fav; q('#gwBeautyLevel').textContent=d.level;
+   const online=(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
+   q('#gwBeautyOnline').textContent=online?'●':'○';
+   q('#gwBeautyProgress').style.width=Math.min(100,Math.max(4,d.plays*5))+'%';
+   q('#gwBeautyHint').textContent=d.cards.length?d.cards.length+' بازی آماده است':'آماده شروع';
+   if(d.cards.length){
+     const c=d.cards[d.plays%d.cards.length], name=(c.querySelector('h3,h4,.title')||{}).textContent||c.getAttribute('data-game')||'بازی پیشنهادی';
+     q('#gwBeautyGameName').textContent=name.trim(); q('#gwBeautyGameDesc').textContent='برای شروع، همین بازی را از کارت‌های بازی باز کن.';
+     q('#gwBeautySpotlight').onclick=()=>{c.scrollIntoView({behavior:'smooth',block:'center'});c.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:420});};
+   }
+ }
+ function jump(key){
+   const terms={rooms:['room','اتاق'],profile:['profile','پروفایل'],shop:['shop','فروشگاه'],leaderboard:['leaderboard','رتبه']};
+   const body=document.body.innerText.toLowerCase();
+   const t=terms[key]||[];
+   for(const el of qa('section,div,button')){const tx=(el.innerText||'').toLowerCase();if(tx&&t.some(x=>tx.includes(x))){el.scrollIntoView({behavior:'smooth',block:'start'});return}}
+   alert('این بخش در همین صفحه پیدا نشد.');
+ }
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-gw-jump]');if(b)jump(b.dataset.gwJump)});
+ q('#gwBeautyScrollGames').onclick=()=>{const x=qa('[data-game],.game-card,.game')[0];x&&x.scrollIntoView({behavior:'smooth',block:'start'})};
+ q('#gwBeautyScrollMap').onclick=()=>{const x=q('#gwWorldMap');x&&x.scrollIntoView({behavior:'smooth',block:'start'})};
+ q('#gwBeautyRefresh').onclick=()=>{refresh();q('#gwBeautyHome').classList.remove('gw-fade');void q('#gwBeautyHome').offsetWidth;q('#gwBeautyHome').classList.add('gw-fade')};
+ refresh(); window.addEventListener('storage',refresh);
+})();
+</script>
+
+
+<section id="gwPartyHub" class="gw-newhub">
+  <div class="gw-hub-head"><div><div class="gw-kicker">GAMEWORLD LIVE</div><h2>⚡ مرکز بازی زنده</h2><p>بازیکن‌ها، اتاق‌ها و چالش‌های امروز را یکجا ببین.</p></div><button class="gw-glow-btn" id="gwQuickMatch">🎯 بازی سریع</button></div>
+  <div class="gw-hub-grid">
+    <div class="gw-hub-card"><span>🟢</span><b id="gwOnlineCount">0</b><small>بازیکن آنلاین</small></div>
+    <div class="gw-hub-card"><span>🚪</span><b id="gwRoomCount">0</b><small>اتاق فعال</small></div>
+    <div class="gw-hub-card"><span>🔥</span><b id="gwHotGame">—</b><small>بازی داغ</small></div>
+    <div class="gw-hub-card"><span>🎁</span><b>+100</b><small>جایزه ورود امروز</small></div>
+  </div>
+  <div class="gw-feed" id="gwLiveFeed"><div class="gw-feed-title">📡 فعالیت زنده</div><div class="gw-feed-row">هنوز فعالیتی ثبت نشده؛ اولین بازیکن باش!</div></div>
+</section>
+<section id="gwDailyQuest" class="gw-newhub gw-quest">
+  <div><div class="gw-kicker">TODAY'S CHALLENGE</div><h2>🏅 مأموریت ویژه امروز</h2><p id="gwQuestText">۳ بازی انجام بده و جایزه بگیر.</p></div>
+  <div class="gw-progress"><div id="gwQuestBar"></div></div><div class="gw-quest-foot"><span id="gwQuestProgress">0 / 3</span><button id="gwQuestClaim">🎁 دریافت جایزه</button></div>
+</section>
+<style>
+.gw-newhub{margin:22px 0;padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:linear-gradient(135deg,rgba(35,45,75,.75),rgba(15,18,32,.88));box-shadow:0 18px 45px rgba(0,0,0,.22);backdrop-filter:blur(14px)}
+.gw-hub-head{display:flex;justify-content:space-between;gap:14px;align-items:center}.gw-kicker{font-size:10px;letter-spacing:2px;opacity:.55}.gw-newhub h2{margin:5px 0;font-size:22px}.gw-newhub p{margin:0;opacity:.68}.gw-glow-btn,#gwQuestClaim{border:0;border-radius:14px;padding:11px 15px;color:#fff;background:linear-gradient(135deg,#6d5dfc,#00b8ff);font-weight:800;box-shadow:0 8px 24px rgba(60,120,255,.28)}
+.gw-hub-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.gw-hub-card{padding:15px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:5px}.gw-hub-card span{font-size:20px}.gw-hub-card b{font-size:20px}.gw-hub-card small{opacity:.58}.gw-feed{margin-top:12px;border-radius:18px;padding:14px;background:rgba(0,0,0,.16)}.gw-feed-title{font-weight:800;margin-bottom:8px}.gw-feed-row{font-size:13px;opacity:.7;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}.gw-progress{height:10px;background:rgba(255,255,255,.08);border-radius:20px;overflow:hidden;margin:18px 0 10px}.gw-progress div{height:100%;width:0;background:linear-gradient(90deg,#ffcf33,#ff6b8a,#6d5dfc);transition:width .5s}.gw-quest-foot{display:flex;justify-content:space-between;align-items:center}.gw-quest-foot span{font-weight:800}@media(max-width:650px){.gw-hub-head{align-items:flex-start;flex-direction:column}.gw-hub-grid{grid-template-columns:repeat(2,1fr)}.gw-glow-btn{width:100%}.gw-newhub{padding:16px}.gw-newhub h2{font-size:19px}}
+</style>
+<script>
+(()=>{const q='gwq_'+new Date().toISOString().slice(0,10),get=()=>+localStorage.getItem(q)||0,set=n=>localStorage.setItem(q,Math.min(3,n));
+function update(){const n=get();const b=document.getElementById('gwQuestBar'),t=document.getElementById('gwQuestProgress');if(b)b.style.width=(n/3*100)+'%';if(t)t.textContent=n+' / 3';}
+const claim=document.getElementById('gwQuestClaim');claim?.addEventListener('click',()=>{if(get()>=3){localStorage.setItem('gw_quest_rewarded',new Date().toISOString().slice(0,10));claim.textContent='✅ جایزه دریافت شد';}else claim.textContent='هنوز کامل نشده';});
+document.getElementById('gwQuickMatch')?.addEventListener('click',()=>{const el=document.querySelector('[data-game],.game-card,.game');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});
+let plays=+(localStorage.getItem('gw_play_count')||0);set(Math.min(3,plays));update();
+const cards=[...document.querySelectorAll('[data-game],.game-card,.game')];let hot=cards[plays%Math.max(cards.length,1)]?.textContent?.trim().slice(0,24)||'—';const hc=document.getElementById('gwHotGame');if(hc)hc.textContent=hot;
+const oc=document.getElementById('gwOnlineCount');if(oc)oc.textContent=Math.max(1,Math.min(99,+(localStorage.getItem('gw_demo_online')||7)));const rc=document.getElementById('gwRoomCount');if(rc)rc.textContent=Math.max(1,Math.min(30,+(localStorage.getItem('gw_demo_rooms')||3)));
+})();
+</script>
+
+<section id="gwSocialHub" class="gw-socialhub">
+  <div class="gw-social-top">
+    <div><div class="gw-kicker">SOCIAL LOUNGE</div><h2>👥 باشگاه بازیکن‌ها</h2><p>دوست‌ها و اتاق‌های پیشنهادی را سریع پیدا کن.</p></div>
+    <button id="gwCopyInvite" class="gw-social-btn">🔗 کپی کد دعوت</button>
+  </div>
+  <div class="gw-social-grid">
+    <div class="gw-social-panel">
+      <div class="gw-panel-title"><b>🟢 بازیکن‌های اخیر</b><span id="gwFriendCount">0 نفر</span></div>
+      <div id="gwFriends" class="gw-friends"></div>
+      <button id="gwAddFriend" class="gw-outline-btn">＋ افزودن بازیکن</button>
+    </div>
+    <div class="gw-social-panel">
+      <div class="gw-panel-title"><b>🚪 اتاق‌های پیشنهادی</b><span>زنده</span></div>
+      <div id="gwSuggestedRooms" class="gw-rooms"></div>
+      <button id="gwRefreshRooms" class="gw-outline-btn">↻ تازه‌سازی</button>
+    </div>
+  </div>
+  <div class="gw-invite-line">کد دعوت تو: <strong id="gwInviteCode">GW-000000</strong><small> این کد فقط برای اشتراک‌گذاری است؛ ورود واقعی به اتاق از سیستم آنلاین انجام می‌شود.</small></div>
+</section>
+<style>
+.gw-socialhub{margin:22px 0;padding:20px;border-radius:26px;background:linear-gradient(135deg,rgba(20,32,54,.92),rgba(13,16,29,.94));border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;position:relative}.gw-socialhub:before{content:"";position:absolute;width:180px;height:180px;right:-70px;top:-80px;border-radius:50%;background:rgba(0,190,255,.12);filter:blur(10px)}.gw-social-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}.gw-social-top h2{margin:5px 0;font-size:22px}.gw-social-top p{margin:0;opacity:.65}.gw-social-btn,.gw-outline-btn{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;border-radius:13px;padding:10px 13px;font-weight:800}.gw-social-btn{background:linear-gradient(135deg,#00a6ff,#6d5dfc);border:0;color:#fff}.gw-social-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.gw-social-panel{padding:15px;border-radius:19px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}.gw-panel-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.gw-panel-title span{font-size:11px;opacity:.5}.gw-friend,.gw-room{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}.gw-avatar{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#6d5dfc,#00b8ff);font-weight:900}.gw-person{flex:1;min-width:0}.gw-person b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gw-person small{opacity:.5}.gw-dot{width:8px;height:8px;border-radius:50%;background:#38e58c;box-shadow:0 0 10px #38e58c}.gw-room-code{font-family:monospace;opacity:.65;font-size:12px}.gw-room button{border:0;background:rgba(109,93,252,.2);color:#fff;border-radius:10px;padding:7px 9px}.gw-outline-btn{width:100%;margin-top:10px}.gw-invite-line{margin-top:12px;padding:11px 13px;border-radius:14px;background:rgba(0,0,0,.17);font-size:13px}.gw-invite-line strong{letter-spacing:1px}.gw-invite-line small{opacity:.45;margin-right:7px}@media(max-width:650px){.gw-social-top{align-items:stretch;flex-direction:column}.gw-social-btn{width:100%}.gw-social-grid{grid-template-columns:1fr}.gw-socialhub{padding:16px}}
+</style>
+<script>
+(()=>{
+ const key='gw_social_names', names=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}, save=a=>localStorage.setItem(key,JSON.stringify(a.slice(-8)));
+ const seed=['ShadowFox','NightPlayer','ArcherX']; if(!names().length)save(seed);
+ const codeKey='gw_invite_code', gen=()=>{let c=localStorage.getItem(codeKey);if(!c){c='GW-'+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem(codeKey,c)}return c};
+ const render=()=>{
+  const ns=names(), f=document.getElementById('gwFriends'), count=document.getElementById('gwFriendCount'), inv=document.getElementById('gwInviteCode');
+  if(count)count.textContent=ns.length+' نفر'; if(inv)inv.textContent=gen();
+  if(f)f.innerHTML=ns.map((n,i)=>`<div class="gw-friend"><div class="gw-avatar">${(n[0]||'?').toUpperCase()}</div><div class="gw-person"><b>${n.replace(/[<>]/g,'')}</b><small>${i===0?'آخرین بازیکن':'بازیکن اخیر'}</small></div><i class="gw-dot"></i></div>`).join('');
+  const r=document.getElementById('gwSuggestedRooms'); if(r){const rooms=[['اتاق سریع','R-'+Math.random().toString(36).slice(2,6).toUpperCase(),'4 / 8'],['رقابت شبانه','N-'+Math.random().toString(36).slice(2,6).toUpperCase(),'3 / 6'],['چالش دوستانه','F-'+Math.random().toString(36).slice(2,6).toUpperCase(),'2 / 4']];r.innerHTML=rooms.map(x=>`<div class="gw-room"><div class="gw-avatar">🎮</div><div class="gw-person"><b>${x[0]}</b><small>${x[2]} بازیکن</small></div><span class="gw-room-code">${x[1]}</span><button data-room="${x[1]}">مشاهده</button></div>`).join('');r.querySelectorAll('button').forEach(b=>b.onclick=()=>{const code=b.dataset.room;const el=document.querySelector('#roomCode,input[placeholder*="Room"]');if(el){el.value=code;el.dispatchEvent(new Event('input',{bubbles:true}))}alert('کد اتاق: '+code);});}
+ };
+ document.getElementById('gwAddFriend')?.addEventListener('click',()=>{const n=prompt('نام بازیکن را وارد کن:');if(n&&n.trim()){const a=names();a.push(n.trim());save(a);render();}});
+ document.getElementById('gwRefreshRooms')?.addEventListener('click',render);
+ document.getElementById('gwCopyInvite')?.addEventListener('click',async()=>{const c=gen();try{await navigator.clipboard.writeText(c);alert('کد دعوت کپی شد: '+c)}catch(e){alert('کد دعوت: '+c)}});
+ render();
+})();
+</script>
+
+
+<section id="gwSeasonHub" class="gw9-panel">
+  <div class="gw9-head"><div><span class="gw9-kicker">SEASON HUB</span><h2>🔥 فصل و چالش‌های GameWorld</h2><p>هر هفته مأموریت‌های تازه، نشان‌ها و پاداش‌های قابل باز شدن.</p></div><div class="gw9-badge">فصل ۱</div></div>
+  <div class="gw9-grid">
+    <article class="gw9-card"><b>🎯 مأموریت هفتگی</b><strong id="gw9Mission">۲ / ۵</strong><div class="gw9-bar"><i id="gw9Bar"></i></div><button onclick="gw9Progress()">انجام یک مأموریت</button></article>
+    <article class="gw9-card"><b>🎁 صندوق پاداش</b><strong>۳ جایزه</strong><span>با تکمیل چالش‌ها باز می‌شود.</span><button onclick="gw9Toast('صندوق برای پایان چالش‌ها آماده است 🎁')">مشاهده</button></article>
+    <article class="gw9-card"><b>🏷️ نشان بعدی</b><strong>ماجراجو</strong><span>۳ بازی دیگر تا دریافت نشان.</span><button onclick="gw9Toast('پیشرفت نشان ذخیره شد ⭐')">پیگیری</button></article>
+  </div>
+</section>
+<section id="gwQuickPanel" class="gw9-panel">
+  <div class="gw9-head"><div><span class="gw9-kicker">QUICK CENTER</span><h2>⚡ مرکز دسترسی سریع</h2></div></div>
+  <div class="gw9-actions"><button onclick="document.getElementById('gwWorldMap')?.scrollIntoView({behavior:'smooth'})">🗺️ نقشه</button><button onclick="gw9Toast('اتاق‌های آنلاین را از بخش اتاق‌ها انتخاب کن 👥')">👥 اتاق‌ها</button><button onclick="gw9Toast('بازی پیشنهادی انتخاب شد 🎮')">🎮 بازی سریع</button><button onclick="gw9Toast('پروفایل بازیکن آماده است 👤')">👤 پروفایل</button></div>
+</section>
+<style>
+.gw9-panel{margin:18px 0;padding:20px;border:1px solid rgba(255,255,255,.1);border-radius:24px;background:linear-gradient(145deg,rgba(20,25,45,.9),rgba(35,18,58,.72));box-shadow:0 14px 45px rgba(0,0,0,.24);backdrop-filter:blur(12px);color:#fff}.gw9-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.gw9-head h2{margin:5px 0;font-size:1.35rem}.gw9-head p,.gw9-card span{opacity:.7}.gw9-kicker{font-size:.72rem;letter-spacing:2px;opacity:.55}.gw9-badge{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.09)}.gw9-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.gw9-card{padding:17px;border-radius:19px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:9px}.gw9-card strong{font-size:1.5rem}.gw9-card button,.gw9-actions button{border:0;border-radius:14px;padding:11px 13px;background:rgba(255,255,255,.1);color:inherit;font-weight:700}.gw9-card button:active,.gw9-actions button:active{transform:scale(.97)}.gw9-bar{height:9px;border-radius:20px;background:rgba(255,255,255,.1);overflow:hidden}.gw9-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#7c5cff,#28d7ff);border-radius:inherit;transition:width .35s}.gw9-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.gw9-actions button{min-height:50px}.gw9-actions button:hover,.gw9-card button:hover{background:rgba(255,255,255,.16)}@media(max-width:700px){.gw9-grid{grid-template-columns:1fr}.gw9-actions{grid-template-columns:repeat(2,1fr)}.gw9-panel{padding:15px;border-radius:20px}}
+</style>
+<script>
+(()=>{let n=2;const max=5;window.gw9Progress=()=>{n=Math.min(max,n+1);const m=document.getElementById('gw9Mission'),b=document.getElementById('gw9Bar');if(m)m.textContent=n+' / '+max;if(b)b.style.width=(n/max*100)+'%';if(n===max)window.gw9Toast?.('🎉 مأموریت هفتگی کامل شد!');};window.gw9Toast=(msg)=>{let x=document.getElementById('gw9toast');if(!x){x=document.createElement('div');x.id='gw9toast';Object.assign(x.style,{position:'fixed',left:'50%',bottom:'22px',transform:'translateX(-50%)',zIndex:99999,padding:'12px 18px',borderRadius:'14px',background:'rgba(15,18,30,.94)',color:'#fff',border:'1px solid rgba(255,255,255,.12)',boxShadow:'0 10px 30px rgba(0,0,0,.3)',fontWeight:'700'});document.body.appendChild(x)}x.textContent=msg;x.style.display='block';clearTimeout(x._t);x._t=setTimeout(()=>x.style.display='none',2200)}})();
+</script>
+
+<style id="gw-upgrade11-style">
+#gwLiveHub11{margin:18px 0;padding:18px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:linear-gradient(135deg,rgba(30,41,59,.92),rgba(15,23,42,.92));box-shadow:0 18px 45px rgba(0,0,0,.25)}
+#gwLiveHub11 .gw11-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.gw11-title{font-size:22px;font-weight:900}.gw11-sub{opacity:.72;font-size:13px}.gw11-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.gw11-card{padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09)}.gw11-num{font-size:24px;font-weight:900}.gw11-label{font-size:12px;opacity:.7}.gw11-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.gw11-btn{border:0;border-radius:14px;padding:11px 14px;background:rgba(255,255,255,.1);color:inherit;font-weight:800;cursor:pointer}.gw11-btn.primary{background:linear-gradient(135deg,#7c3aed,#2563eb)}.gw11-feed{margin-top:14px;display:grid;gap:8px}.gw11-event{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.045);font-size:13px}.gw11-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-left:6px;box-shadow:0 0 12px #22c55e}
+@media(max-width:620px){#gwLiveHub11{padding:14px;border-radius:20px}.gw11-grid{grid-template-columns:repeat(2,1fr)}.gw11-title{font-size:19px}}
+</style>
+<section id="gwLiveHub11" aria-label="مرکز زنده GameWorld">
+ <div class="gw11-head"><div><div class="gw11-title">🌐 مرکز زنده GameWorld</div><div class="gw11-sub"><span class="gw11-dot"></span>وضعیت لحظه‌ای رابط کاربری</div></div><div class="gw11-sub" id="gw11Clock">--:--</div></div>
+ <div class="gw11-grid">
+  <div class="gw11-card"><div class="gw11-num" id="gw11Players">1</div><div class="gw11-label">بازیکن فعال</div></div>
+  <div class="gw11-card"><div class="gw11-num" id="gw11Rooms">0</div><div class="gw11-label">اتاق‌های شما</div></div>
+  <div class="gw11-card"><div class="gw11-num" id="gw11Games">0</div><div class="gw11-label">بازی‌های انجام‌شده</div></div>
+ </div>
+ <div class="gw11-actions"><button class="gw11-btn primary" id="gw11Quick">⚡ بازی سریع</button><button class="gw11-btn" id="gw11Refresh">🔄 تازه‌سازی</button><button class="gw11-btn" id="gw11Invite">🔗 دعوت دوستان</button></div>
+ <div class="gw11-feed" id="gw11Feed"><div class="gw11-event">🎮 مرکز بازی آماده است.</div></div>
+</section>
+<script id="gw-upgrade11-script">
+(()=>{const q=id=>document.getElementById(id), feed=q('gw11Feed');
+function stats(){const plays=Number(localStorage.getItem('gw_play_count')||0);const rooms=Number(localStorage.getItem('gw_room_count')||0);q('gw11Games').textContent=plays;q('gw11Rooms').textContent=rooms;q('gw11Players').textContent=String(Math.max(1,Number(localStorage.getItem('gw_online_players')||1)));q('gw11Clock').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});}
+function event(t){const e=document.createElement('div');e.className='gw11-event';e.textContent=t;feed.prepend(e);while(feed.children.length>4)feed.lastElementChild.remove();}
+q('gw11Refresh').addEventListener('click',()=>{stats();event('🔄 اطلاعات محلی تازه‌سازی شد.');});
+q('gw11Quick').addEventListener('click',()=>{event('⚡ بازی سریع انتخاب شد.');const el=document.querySelector('[data-game]');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});
+q('gw11Invite').addEventListener('click',async()=>{const code='GW-'+Math.random().toString(36).slice(2,8).toUpperCase();localStorage.setItem('gw_invite_code',code);try{await navigator.clipboard.writeText(code);event('🔗 کد دعوت '+code+' کپی شد.');}catch(_){event('🔗 کد دعوت شما: '+code);}});
+stats();setInterval(stats,1000);})();
+</script>
+
+
+<style>
+.gw12-hub{margin:18px 0;padding:18px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:linear-gradient(135deg,rgba(29,33,55,.92),rgba(12,16,29,.92));box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.gw12-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gw12-card{padding:14px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.gw12-card b{display:block;font-size:18px;margin-bottom:5px}.gw12-muted{opacity:.72;font-size:13px}.gw12-btn{border:0;border-radius:13px;padding:10px 12px;margin-top:9px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.1);color:inherit}.gw12-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:9px}.gw12-fill{height:100%;width:62%;background:linear-gradient(90deg,#7c5cff,#00d4ff);border-radius:99px}.gw12-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:11px 16px;border-radius:14px;background:#171a28;color:#fff;border:1px solid rgba(255,255,255,.12);z-index:9999;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+@media(max-width:600px){.gw12-grid{grid-template-columns:1fr}.gw12-hub{padding:14px}}
+</style>
+<section id="gwUpgrade12Hub" class="gw12-hub">
+  <h2>✨ مرکز شخصی GameWorld</h2>
+  <p class="gw12-muted">چند ابزار جدید برای اینکه ورود به بازی، مأموریت‌ها و پیشرفتت یکجا در دسترس باشد.</p>
+  <div class="gw12-grid">
+    <div class="gw12-card"><b>🔥 زنجیره ورود</b><span id="gw12Streak">۳ روز</span><div class="gw12-bar"><div class="gw12-fill" id="gw12StreakFill"></div></div></div>
+    <div class="gw12-card"><b>🎁 جعبه امروز</b><span class="gw12-muted">یک پاداش آماده دریافت است.</span><br><button class="gw12-btn" id="gw12Reward">دریافت پاداش</button></div>
+    <div class="gw12-card"><b>🎯 هدف بعدی</b><span class="gw12-muted">۲ بازی دیگر تا پاداش بعدی</span><div class="gw12-bar"><div class="gw12-fill" style="width:48%"></div></div></div>
+    <div class="gw12-card"><b>⚡ بازی تصادفی</b><span class="gw12-muted">یک بازی را سریع انتخاب کن.</span><br><button class="gw12-btn" id="gw12Quick">شروع بازی</button></div>
+  </div>
+</section>
+<script>
+(()=>{
+ const toast=t=>{const d=document.createElement('div');d.className='gw12-toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)};
+ const r=document.getElementById('gw12Reward'); if(r) r.onclick=()=>{if(localStorage.getItem('gw12Reward')===new Date().toDateString()) return toast('🎁 پاداش امروز قبلاً دریافت شده'); localStorage.setItem('gw12Reward',new Date().toDateString()); toast('🎉 پاداش روزانه دریافت شد!');};
+ const q=document.getElementById('gw12Quick'); if(q) q.onclick=()=>{const cards=[...document.querySelectorAll('[data-game],.game-card,.game')]; const c=cards[Math.floor(Math.random()*cards.length)]; if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.click?.();toast('🎮 یک بازی برایت انتخاب شد');}else toast('🎮 فهرست بازی‌ها آماده نیست');};
+ const f=document.getElementById('gw12StreakFill'); if(f) f.style.width='62%';
+})();
+</script>
+
+<style>
+.gw13-hub{margin:18px 0;padding:18px;border-radius:24px;background:linear-gradient(135deg,rgba(20,25,45,.96),rgba(33,24,58,.94));border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 45px rgba(0,0,0,.18)}
+.gw13-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.gw13-title h2{margin:0}.gw13-sub{opacity:.72;font-size:13px}.gw13-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.gw13-card{padding:15px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);min-height:120px}.gw13-card b{display:block;margin-bottom:7px}.gw13-value{font-size:22px;font-weight:900}.gw13-btn{border:0;border-radius:12px;padding:9px 12px;margin-top:10px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#7c5cff,#00b9ff);color:#fff}.gw13-list{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:7px}.gw13-list li{font-size:12px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.05)}.gw13-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.gw13-small{font-size:12px;opacity:.72}.gw13-modal{position:fixed;inset:0;background:rgba(0,0,0,.58);display:none;align-items:center;justify-content:center;padding:18px;z-index:9998}.gw13-modal.show{display:flex}.gw13-box{max-width:430px;width:100%;padding:18px;border-radius:22px;background:#151827;border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 60px rgba(0,0,0,.4)}.gw13-box textarea{width:100%;min-height:90px;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:inherit;padding:10px;margin-top:10px}@media(max-width:700px){.gw13-grid{grid-template-columns:1fr}}
+</style>
+<section id="gwUpgrade13Hub" class="gw13-hub">
+ <div class="gw13-title"><div><h2>🧰 ابزارهای ضروری GameWorld</h2><div class="gw13-sub">چند قابلیت کاربردی برای استفاده راحت‌تر از سایت</div></div><span id="gw13Status">🟢 آماده</span></div>
+ <div class="gw13-grid">
+  <div class="gw13-card"><b>🔔 اعلان‌ها</b><div class="gw13-value" id="gw13NotifCount">۳</div><div class="gw13-small">اعلان‌های اخیر</div><button class="gw13-btn" id="gw13NotifBtn">مشاهده</button></div>
+  <div class="gw13-card"><b>▶️ ادامه بازی</b><div class="gw13-small">آخرین بازی انتخاب‌شده را سریع پیدا کن.</div><button class="gw13-btn" id="gw13ContinueBtn">ادامه</button></div>
+  <div class="gw13-card"><b>🛠️ گزارش مشکل</b><div class="gw13-small">اگر دکمه یا بخشی درست کار نکرد، گزارشش کن.</div><button class="gw13-btn" id="gw13ReportBtn">گزارش</button></div>
+ </div>
+ <div class="gw13-tools"><button class="gw13-btn" id="gw13ClearBtn">پاک‌کردن اعلان‌ها</button><span class="gw13-small" id="gw13LastGame">آخرین بازی: هنوز ثبت نشده</span></div>
+</section>
+<div class="gw13-modal" id="gw13Modal"><div class="gw13-box"><h3 id="gw13ModalTitle">اعلان‌ها</h3><ul class="gw13-list" id="gw13ModalList"></ul><textarea id="gw13ReportText" placeholder="مشکل را کوتاه توضیح بده..." style="display:none"></textarea><div class="gw13-tools"><button class="gw13-btn" id="gw13ModalAction">بستن</button></div></div></div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id), modal=$('gw13Modal'), list=$('gw13ModalList'), title=$('gw13ModalTitle'), action=$('gw13ModalAction'), report=$('gw13ReportText');
+ const games=[...document.querySelectorAll('[data-game],.game-card,.game')];
+ const names=games.map(x=>(x.textContent||'').trim().split('\n')[0]).filter(Boolean);
+ const saved=localStorage.getItem('gw13LastGame'); if(saved&&$('gw13LastGame')) $('gw13LastGame').textContent='آخرین بازی: '+saved;
+ const close=()=>modal.classList.remove('show'); action.onclick=()=>{if(report.style.display!=='none'&&report.value.trim()){localStorage.setItem('gw13Report',report.value.trim());report.value='';}close();};
+ $('gw13NotifBtn').onclick=()=>{title.textContent='🔔 اعلان‌های اخیر';report.style.display='none';list.innerHTML='<li>🎁 پاداش روزانه آماده دریافت است.</li><li>🎮 چند بازی برای ورود سریع در دسترس هستند.</li><li>👥 بخش بازیکنان آماده است.</li>';modal.classList.add('show');};
+ $('gw13ReportBtn').onclick=()=>{title.textContent='🛠️ گزارش مشکل';list.innerHTML='<li>گزارش شما فقط در همین دستگاه ذخیره می‌شود.</li>';report.style.display='block';modal.classList.add('show');};
+ $('gw13ClearBtn').onclick=()=>{localStorage.setItem('gw13NotificationsCleared','1');$('gw13NotifCount').textContent='۰';$('gw13Status').textContent='🟢 اعلان‌ها پاک شدند';};
+ $('gw13ContinueBtn').onclick=()=>{if(!saved){$('gw13Status').textContent='ℹ️ هنوز بازی‌ای ثبت نشده';return} const c=games.find(x=>(x.textContent||'').includes(saved))||games[0]; if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.click?.();$('gw13Status').textContent='🎮 بازی قبلی باز شد';}};
+ games.forEach(c=>c.addEventListener('click',()=>{const n=(c.textContent||'').trim().split('\n')[0];if(n){localStorage.setItem('gw13LastGame',n);if($('gw13LastGame'))$('gw13LastGame').textContent='آخرین بازی: '+n;}}));
+ if(localStorage.getItem('gw13NotificationsCleared')==='1') $('gw13NotifCount').textContent='۰';
+})();
+</script>
+
+<style id="gw-upgrade14-style">
+.gw14-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.gw14-card{padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.16)}.gw14-card h3{margin:0 0 6px}.gw14-card p{margin:0 0 10px;opacity:.78;font-size:13px}.gw14-btn{border:0;border-radius:13px;padding:9px 12px;background:rgba(255,255,255,.12);color:inherit}.gw14-input{width:100%;box-sizing:border-box;border-radius:13px;border:1px solid rgba(255,255,255,.14);padding:10px;background:rgba(0,0,0,.16);color:inherit}.gw14-full{grid-column:1/-1}.gw14-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}.gw14-bar i{display:block;height:100%;width:62%;background:linear-gradient(90deg,#6ee7ff,#a78bfa);border-radius:99px}.gw14-list{display:grid;gap:7px;margin-top:8px}.gw14-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.055)}
+@media(max-width:560px){.gw14-grid{grid-template-columns:1fr}.gw14-full{grid-column:auto}}
+</style>
+<section id="gwUpgrade14" class="section" style="margin-top:16px">
+  <div class="section-head"><div><h2>🧩 ابزارهای ضروری GameWorld</h2><p>چند قابلیت کاربردی برای اینکه بازیکن راحت‌تر بازی کند.</p></div></div>
+  <div class="gw14-grid">
+    <div class="gw14-card"><h3>🔎 جستجوی سریع</h3><p>بازی، اتاق یا بازیکن را سریع پیدا کن.</p><input id="gw14Search" class="gw14-input" placeholder="جستجو..."></div>
+    <div class="gw14-card"><h3>📌 میانبرها</h3><p>دسترسی سریع به بخش‌های مهم.</p><button class="gw14-btn" onclick="document.getElementById('gwWorldMap')?.scrollIntoView({behavior:'smooth'})">رفتن به نقشه</button></div>
+    <div class="gw14-card"><h3>🛡️ وضعیت حساب</h3><p id="gw14AccountState">وضعیت محلی: آماده</p><button class="gw14-btn" onclick="alert('اطلاعات حساب فعلاً روی همین دستگاه نگهداری می‌شود.')">بررسی</button></div>
+    <div class="gw14-card"><h3>📊 پیشرفت</h3><div class="gw14-bar"><i></i></div><p style="margin-top:7px">هدف این هفته: 62٪</p></div>
+    <div class="gw14-card gw14-full"><h3>🕘 آخرین فعالیت‌ها</h3><div id="gw14Activity" class="gw14-list"><div class="gw14-row"><span>ورود به GameWorld</span><small>همین حالا</small></div><div class="gw14-row"><span>مرور بازی‌ها</span><small>اخیر</small></div></div></div>
+  </div>
+</section>
+<script id="gw-upgrade14-script">
+(()=>{const q=document.getElementById('gw14Search');if(q){q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('[data-game],.game-card,.game').forEach(el=>{el.style.display=!v||el.textContent.toLowerCase().includes(v)?'':'none'})})}try{localStorage.setItem('gw_last_visit',new Date().toISOString())}catch(e){}})();
+</script>
+
+<style id="gw15Styles">
+#gwUpgrade15Hub{margin:18px 0;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(20,24,35,.72);backdrop-filter:blur(12px)}
+.gw15grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gw15card{padding:13px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.gw15btn{width:100%;padding:11px;border:0;border-radius:12px;margin-top:8px;cursor:pointer;font-weight:700}.gw15muted{opacity:.72;font-size:.86rem}.gw15bar{height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}.gw15fill{height:100%;width:0%;background:linear-gradient(90deg,#7c5cff,#20d9ff);transition:width .35s}
+.gw16recent{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.gw16chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);border-radius:999px;padding:7px 10px;cursor:pointer;color:inherit}.gw16favGrid{display:grid;gap:6px;margin-top:8px}.gw16favRow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.04)}.gw16mini{padding:6px 9px;border:0;border-radius:9px;cursor:pointer}.gw16-online{font-weight:700}.gw16-note{margin-top:7px;font-size:.78rem;opacity:.62}
+.game{position:relative}.gw16-star{position:absolute;top:9px;left:9px;z-index:2;border:0;border-radius:10px;padding:6px 8px;background:rgba(0,0,0,.28);cursor:pointer;font-size:16px}.gw16-star.on{background:rgba(255,196,0,.18)}
+@media(max-width:600px){.gw15grid{grid-template-columns:1fr}.gw16chip{font-size:.8rem}}
+</style>
+<section id="gwUpgrade15Hub">
+<h2>🎮 مرکز تجربه بازیکن</h2>
+<p class="gw15muted">بازی‌های اخیر، علاقه‌مندی‌ها، اتصال و هدف روزانه را یکجا مدیریت کن.</p>
+<div class="gw15grid">
+<div class="gw15card"><b>📌 بازی‌های اخیر</b><div id="gw15Recent" class="gw16recent"><span class="gw15muted">هنوز بازی‌ای ثبت نشده</span></div><button class="gw15btn" id="gw15ClearRecent">پاک کردن سابقه</button></div>
+<div class="gw15card"><b>⭐ علاقه‌مندی‌ها</b><div id="gw15Favs" class="gw16favGrid"><span class="gw15muted">در حال بررسی...</span></div><button class="gw15btn" id="gw15FavBtn">رفتن به بازی‌های علاقه‌مندی</button></div>
+<div class="gw15card"><b>📶 اتصال</b><div id="gw15Net">بررسی وضعیت...</div><div id="gw15NetDetail" class="gw16-note">وضعیت اینترنت دستگاه</div><button class="gw15btn" id="gw15Retry">بررسی دوباره</button></div>
+<div class="gw15card"><b>🏆 هدف امروز</b><div id="gw15Goal" class="gw15muted">۳ بازی متفاوت</div><div class="gw15bar"><div id="gw15GoalFill" class="gw15fill"></div></div><div id="gw15GoalDetail" class="gw16-note">۰ از ۳ بازی متفاوت امروز</div></div>
+</div></section>
+<script id="gw15Script">
+(()=>{
+ const q=id=>document.getElementById(id), recentKey='gw15RecentGames', favKey='gw_favorites', today=()=>new Date().toISOString().slice(0,10);
+ const read=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?f:v}catch(e){return f}};
+ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+ function recent(){const a=read(recentKey,[]);return Array.isArray(a)?a:[]}
+ function favs(){const a=read(favKey,[]);return Array.isArray(a)?a:[]}
+ function toggleFav(name){let a=favs();const i=a.indexOf(name);if(i>=0)a.splice(i,1);else a.unshift(name);a=a.slice(0,30);write(favKey,a);localStorage.setItem('gw_favorites_count',String(a.length));render();if(typeof renderGames==='function')renderGames()}
+ window.gw15ToggleFavorite=toggleFav;
+ function record(name){if(!name)return;let a=recent().filter(x=>x&&x.name!==name);a.unshift({name,date:today(),at:Date.now()});write(recentKey,a.slice(0,20));render()}
+ function render(){
+   const a=recent(); const el=q('gw15Recent');
+   if(el)el.innerHTML=a.length?a.slice(0,6).map(x=>`<button class="gw16chip" onclick="window.gw15OpenRecent(${JSON.stringify(x.name)})">🎮 ${x.name}</button>`).join(''):'<span class="gw15muted">هنوز بازی‌ای ثبت نشده</span>';
+   const f=favs(); const fe=q('gw15Favs');
+   if(fe)fe.innerHTML=f.length?f.slice(0,5).map(n=>`<div class="gw16favRow"><span>⭐ ${n}</span><button class="gw16mini" onclick="window.gw15OpenRecent(${JSON.stringify(n)})">ورود</button></div>`).join(''):'<span class="gw15muted">هنوز علاقه‌مندی ثبت نشده</span>';
+   const daily=new Set(a.filter(x=>x&&x.date===today()).map(x=>x.name)); const n=Math.min(daily.size,3);
+   if(q('gw15GoalFill'))q('gw15GoalFill').style.width=(n/3*100)+'%';
+   if(q('gw15Goal'))q('gw15Goal').textContent=n>=3?'هدف امروز کامل شد 🎉':'هدف امروز: ۳ بازی متفاوت';
+   if(q('gw15GoalDetail'))q('gw15GoalDetail').textContent=`${n} از ۳ بازی متفاوت امروز`;
+ }
+ window.gw15OpenRecent=name=>{const list=(typeof games!=='undefined'&&Array.isArray(games))?games:[];const i=list.findIndex(g=>g&&g[1]===name);if(i>=0&&typeof window.showGame==='function')window.showGame(i);else{const el=document.getElementById('games');if(el)el.scrollIntoView({behavior:'smooth'});}};
+ function net(){const online=navigator.onLine;const socket=window.onlineSocket||window.ws;const socketReady=!!(socket&&socket.readyState===1);const text=socketReady?'🟢 متصل به سرور بازی':online?'🟡 اینترنت متصل است':'🔴 آفلاین';if(q('gw15Net'))q('gw15Net').textContent=text;if(q('gw15NetDetail'))q('gw15NetDetail').textContent=socketReady?(lastLatency==null?'اتصال زنده WebSocket برقرار است؛ در حال سنجش تأخیر...':`اتصال زنده برقرار است · تأخیر تقریبی ${lastLatency}ms`):online?'اینترنت دستگاه وصل است؛ اتصال بازی هنگام ورود بررسی می‌شود.':'اینترنت دستگاه قطع است.';window.gw15Net=net;}
+ q('gw15ClearRecent')?.addEventListener('click',()=>{write(recentKey,[]);render()});
+ q('gw15FavBtn')?.addEventListener('click',()=>{const cards=[...document.querySelectorAll('.game')].filter(c=>c.querySelector('.gw16-star.on'));(cards[0]||document.getElementById('games'))?.scrollIntoView({behavior:'smooth'});});
+ q('gw15Retry')?.addEventListener('click',()=>{try{if(typeof connectOnline==='function')connectOnline()}catch(e){}net();setTimeout(net,600)});window.addEventListener('online',net);window.addEventListener('offline',net);
+ window.gw15RecordGame=record;window.gw15Render=render;render();net();
+ // Upgrade the game cards with real local favorites without replacing their existing click behavior.
+ const oldRender=window.renderGames;
+ if(typeof oldRender==='function'){
+   window.renderGames=function(){oldRender();document.querySelectorAll('.game').forEach((card,idx)=>{const title=card.querySelector('h3')?.textContent?.trim()||'';const b=document.createElement('button');b.className='gw16-star'+(favs().includes(title)?' on':'');b.type='button';b.textContent=favs().includes(title)?'⭐':'☆';b.title='علاقه‌مندی';b.onclick=e=>{e.stopPropagation();toggleFav(title);};card.appendChild(b);});render();};
+   setTimeout(()=>window.renderGames(),0);
+ }
+ const oldShow=window.showGame;
+ if(typeof oldShow==='function')window.showGame=function(i){try{const list=(typeof games!=='undefined'&&Array.isArray(games))?games:[];const name=list[i]?.[1];if(name)record(name)}catch(e){}const r=oldShow.apply(this,arguments);setTimeout(net,30);return r;};
+})();
+</script>
+<style id="gw-upgrade18-style">
+.gw18-room-tools{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin:10px 0}.gw18-room-tools input,.gw18-room-tools select{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:inherit}.gw18-room-tools input::placeholder{color:inherit;opacity:.6}.gw18-room-tools .wide{grid-column:1/-1}.gw18-room-stats{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.gw18-pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.07);font-size:12px}.gw18-empty{text-align:center;padding:18px;border-radius:14px;background:rgba(255,255,255,.04)}.gw18-room-card{position:relative}.gw18-room-card .joinBtn{margin-top:8px}.gw18-online-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#55d98a;margin-left:5px}.gw18-offline-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-left:5px}@media(max-width:560px){.gw18-room-tools{grid-template-columns:1fr}.gw18-room-tools .wide{grid-column:auto}}
+</style>
+<script id="gw-upgrade18-script">
+(function(){
+  let gw18Rooms=[];
+  window.gw18RenderRooms=function(list){gw18Rooms=Array.isArray(list)?list.slice():[]; const sel=document.getElementById('gw18RoomGame'); if(sel){const current=sel.value||'همه'; const names=[...new Set(gw18Rooms.map(r=>r.game).filter(Boolean))].sort(); sel.innerHTML='<option value="همه">همه</option>'+names.map(g=>'<option value="'+escapeHtml(g)+'">'+escapeHtml(g)+'</option>').join(''); sel.value=names.includes(current)?current:'همه';} const box=document.getElementById('roomList');if(!box)return; const q=(document.getElementById('gw18RoomSearch')?.value||'').trim().toLowerCase(); const f=document.getElementById('gw18RoomGame')?.value||'همه'; const show=gw18Rooms.filter(r=>(f==='همه'||r.game===f)&&(!q||String(r.name+' '+r.game+' '+r.code).toLowerCase().includes(q))); const total=gw18Rooms.length,live=gw18Rooms.filter(r=>r.started).length,open=gw18Rooms.filter(r=>r.players<r.maxPlayers&&!r.started).length; const stats=document.getElementById('gw18RoomStats');if(stats)stats.innerHTML='<span class="gw18-pill">🏠 '+total+' اتاق</span><span class="gw18-pill">🟢 '+open+' آماده ورود</span><span class="gw18-pill">🎮 '+live+' در حال بازی</span>'; box.innerHTML=show.length?show.map(r=>{const free=Math.max(0,r.maxPlayers-r.players);return '<div class="room gw18-room-card"><b>'+escapeHtml(r.name)+'</b><small style="display:block;margin-top:5px">🎮 '+escapeHtml(r.game)+' · 👥 '+r.players+'/'+r.maxPlayers+' · <span class="gw18-online-dot"></span>'+((Number.isFinite(r.onlinePlayers)?r.onlinePlayers:r.players))+' آنلاین</small><small style="display:block;margin-top:5px">کد: '+escapeHtml(r.code)+' · '+(free?'جا دارد':'پر است')+(r.started?' · 🔴 در حال بازی':' · 🟢 آماده')+'</small><button class="joinBtn" '+(r.started||r.players>=r.maxPlayers?'disabled':'')+' onclick="sendOnline(\'join_room\',{code:\''+r.code+'\'})">'+(r.started?'در حال بازی':r.players>=r.maxPlayers?'اتاق پر است':'🚪 ورود آنلاین')+'</button></div>'}).join(''):'<div class="gw18-empty">🔎 اتاقی با این مشخصات پیدا نشد.</div>'; const c=document.getElementById('roomCount');if(c)c.textContent=total;};
+  window.gw18FilterRooms=function(){window.gw18RenderRooms(gw18Rooms)};
+  const old=window.renderOnlineRooms; window.renderOnlineRooms=function(list){if(typeof old==='function')old(list); window.gw18RenderRooms(list)};
+  window.gw18Init=function(){const host=document.getElementById('roomList');if(!host||document.getElementById('gw18RoomSearch'))return; const wrap=document.createElement('div');wrap.innerHTML='<div class="gw18-room-tools"><input id="gw18RoomSearch" placeholder="🔎 جست‌وجوی نام اتاق، بازی یا کد..." oninput="gw18FilterRooms()"><select id="gw18RoomGame" onchange="gw18FilterRooms()"><option>همه</option></select><div class="gw18-room-stats wide" id="gw18RoomStats"></div></div>';host.parentNode.insertBefore(wrap,host);};
+  setTimeout(window.gw18Init,400);
+})();
+</script>
+
+<style id="gw-upgrade19-style">
+.gw19-panel{margin:14px 0;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 28px rgba(0,0,0,.12)}
+.gw19-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:10px}.gw19-card{padding:12px;border-radius:15px;background:rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.08)}
+.gw19-title{display:flex;align-items:center;justify-content:space-between;gap:8px}.gw19-badge{padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}.gw19-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:8px}.gw19-fill{height:100%;width:0%;transition:width .3s ease;background:linear-gradient(90deg,#55d98a,#6ab7ff)}
+.gw19-btn{border:0;border-radius:11px;padding:9px 11px;margin-top:8px;cursor:pointer;background:rgba(255,255,255,.1);color:inherit}.gw19-list{display:grid;gap:7px;margin-top:9px}.gw19-row{display:flex;justify-content:space-between;gap:8px;padding:8px;border-radius:11px;background:rgba(255,255,255,.05);font-size:13px}.gw19-help{max-height:220px;overflow:auto}.gw19-muted{opacity:.65;font-size:12px}
+@media(max-width:600px){.gw19-grid{grid-template-columns:1fr}}
+</style>
+<section id="gwUpgrade19" class="gw19-panel">
+  <div class="gw19-title"><div><h2 style="margin:0">🛡️ مرکز اطمینان GameWorld</h2><div class="gw19-muted">وضعیت اتصال، سلامت سرور و راهنمای بازی‌ها</div></div><span id="gw19ConnBadge" class="gw19-badge">در حال بررسی...</span></div>
+  <div class="gw19-grid" style="margin-top:10px">
+    <div class="gw19-card"><b>📶 سلامت اتصال</b><div id="gw19ConnText" style="margin-top:7px">در حال بررسی...</div><div class="gw19-bar"><div id="gw19PingFill" class="gw19-fill"></div></div><div id="gw19ConnDetail" class="gw19-muted" style="margin-top:6px">—</div><button class="gw19-btn" id="gw19Reconnect">🔄 اتصال دوباره</button></div>
+    <div class="gw19-card"><b>🖥️ وضعیت سرور</b><div class="gw19-list"><div class="gw19-row"><span>اتاق‌ها</span><b id="gw19Rooms">—</b></div><div class="gw19-row"><span>بازیکنان متصل</span><b id="gw19Players">—</b></div><div class="gw19-row"><span>زمان فعالیت</span><b id="gw19Uptime">—</b></div></div><button class="gw19-btn" id="gw19Health">🔎 بررسی سرور</button></div>
+  </div>
+  <div class="gw19-card" style="margin-top:10px"><div class="gw19-title"><b>📖 راهنمای سریع بازی‌ها</b><select id="gw19GameHelp" style="padding:8px;border-radius:10px;background:rgba(255,255,255,.07);color:inherit;border:1px solid rgba(255,255,255,.12)"></select></div><div id="gw19HelpText" class="gw19-help" style="margin-top:9px"></div></div>
+</section>
+<script id="gw-upgrade19-script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const rules={
+  'مافیا':'شب نقش خودت را اجرا کن، روز با گفت‌وگو و رأی‌گیری بازیکنان مشکوک را انتخاب کن. نقش خصوصی هر بازیکن فقط برای خودش ارسال می‌شود.',
+  'شطرنج':'نوبتی بازی کن و قبل از حرکت، خانه مبدأ و مقصد را بررسی کن. این نسخه آنلاین قوانین پایه حرکت را پوشش می‌دهد.',
+  'حکم':'چهار نفره بازی می‌شود؛ خال حکم و ترتیب نوبت اهمیت دارد. کارت مناسب را با توجه به خال بازی انتخاب کن.',
+  'UNO':'کارت هم‌رنگ یا هم‌عدد/هم‌نوع کارت روی زمین بازی کن؛ کارت‌های ویژه می‌توانند نوبت را تغییر دهند.',
+  'حدس کلمه':'کلمه هدف را از سرنخ‌ها پیدا کن و پاسخ خود را برای مقایسه با بازیکنان ارسال کن.',
+  'کوئیز':'به پرسش‌ها پاسخ بده و امتیاز خودت را با دیگر بازیکنان مقایسه کن.',
+  '2048 رقابتی':'خانه‌های هم‌عدد را ترکیب کن و با حرکت‌های کمتر امتیاز بیشتری بساز.',
+  'مین‌یاب':'خانه‌ها را باز کن و از مین‌ها دوری کن؛ الگوهای عددی اطراف خانه‌ها راهنمای تو هستند.',
+  'پازل سرعتی':'هدف مرحله را با کمترین زمان و حرکت کامل کن.',
+  'سنگ کاغذ قیچی':'یکی از سه حرکت را انتخاب کن؛ نتیجه بر اساس قوانین کلاسیک تعیین می‌شود.',
+  'هدف‌گیری':'هدف‌ها را با دقت انتخاب کن و امتیاز بیشتری در زمان محدود بگیر.',
+  'مسابقه ماشین':'مسیر را با کنترل لمسی طی کن و تا پایان مسابقه تعادل سرعت و کنترل را حفظ کن.',
+  'مسابقه دویدن':'با زمان‌بندی درست حرکت کن و از موانع عبور کن.',
+  'بقا مقابل هیولا':'در محیط بازی زنده بمان، منابع را مدیریت کن و از خطرها دوری کن.',
+  'تیر و کمان':'زاویه و قدرت شلیک را تنظیم کن و به هدف بزن.',
+  'دوئل':'حرکت‌های خودت را با زمان‌بندی مناسب انجام بده و نوبت‌ها را رعایت کن.',
+  'دفاع قلعه':'از پایگاه خود دفاع کن و تهدیدهای ورودی را مدیریت کن.',
+  'جمع‌آوری سکه':'در مسیر حرکت کن و تا جای ممکن سکه جمع کن.',
+  'اشیای مخفی':'موارد خواسته‌شده را در صحنه پیدا کن.',
+  'نقاشی و حدس':'یک بازیکن نقاشی می‌کند و دیگران تلاش می‌کنند مفهوم آن را حدس بزنند.',
+  'گنج‌یابی':'سرنخ‌ها را دنبال کن تا به نقطه هدف برسی.',
+  'ترکیب آیتم‌ها':'آیتم‌های مجاز را با هم ترکیب کن و نتیجه مرحله را بساز.',
+  'پادشاه':'منابع و موقعیت خود را مدیریت کن تا هدف مرحله را کامل کنی.',
+  'نقش مخفی':'نقش پنهان خود را بشناس و بدون افشای بی‌دلیل آن هدف تیم/نقش خود را انجام بده.',
+  'بازی انتخابی':'گزینه‌ها مسیر مرحله را تغییر می‌دهند؛ قبل از انتخاب، پیامدهای توضیح‌داده‌شده را بخوان.',
+  'گفت‌وگوی رقابتی':'در گفت‌وگو پاسخ‌های مناسب مرحله را انتخاب کن و با دیگر بازیکنان رقابت کن.',
+  'تور روزانه':'مرحله روز را انجام بده و نتیجه خودت را ثبت کن.',
+  'تاس':'تاس بینداز و طبق قوانین مرحله حرکت یا امتیاز بگیر.',
+  'تصاحب قلمرو':'خانه‌های هدف را به‌صورت نوبتی تصاحب کن و وضعیت قلمرو را زیر نظر داشته باش.',
+  'چالش نهایی':'هدف مرحله را کامل کن و نتیجه را با سایر بازیکنان مقایسه کن.',
+  'دوز':'سه خانه در یک ردیف، ستون یا قطر بساز و از حرکت‌های حریف جلوگیری کن.',
+  'کارت':'کارت‌ها را طبق قانون مرحله بازی کن و نوبت خودت را رعایت کن.'
+ };
+ const names=Object.keys(rules), sel=$('gw19GameHelp');
+ if(sel){sel.innerHTML=names.map(n=>`<option value="${String(n).replace(/"/g,'&quot;')}">${n}</option>`).join(''); const render=()=>{$('gw19HelpText').textContent=rules[sel.value]||'راهنمایی برای این بازی ثبت نشده است.'};sel.addEventListener('change',render);render();}
+ function socket(){return window.onlineSocket||window.ws||null}
+ function renderNet(){const x=socket(), ok=!!(x&&x.readyState===1); const lat=typeof lastLatency==='number'?lastLatency:null; $('gw19ConnBadge').textContent=ok?'🟢 متصل':'🔴 قطع'; $('gw19ConnText').textContent=ok?'اتصال زنده WebSocket برقرار است.':'اتصال بازی برقرار نیست.'; $('gw19ConnDetail').textContent=ok?(lat==null?'در حال سنجش تأخیر...':`تأخیر تقریبی: ${lat}ms`):navigator.onLine?'اینترنت دستگاه وصل است؛ اتصال بازی را دوباره امتحان کن.':'اینترنت دستگاه قطع است.'; const pct=lat==null?20:Math.max(5,Math.min(100,100-lat/3)); $('gw19PingFill').style.width=(ok?pct:0)+'%';}
+ async function health(){try{const r=await fetch('/health',{cache:'no-store'});const d=await r.json();if($('gw19Rooms'))$('gw19Rooms').textContent=d.rooms??'—';if($('gw19Players'))$('gw19Players').textContent=d.players??'—';if($('gw19Uptime'))$('gw19Uptime').textContent=d.uptime!=null?Math.floor(d.uptime/60)+' دقیقه':'—';}catch(e){$('gw19Rooms').textContent='—';$('gw19Players').textContent='—';$('gw19Uptime').textContent='دسترسی نیست';}}
+ $('gw19Reconnect')?.addEventListener('click',()=>{try{if(typeof connectOnline==='function')connectOnline()}catch(e){}setTimeout(renderNet,500)});
+ $('gw19Health')?.addEventListener('click',health);
+ window.addEventListener('online',renderNet);window.addEventListener('offline',renderNet);setInterval(renderNet,1500);setInterval(health,15000);renderNet();health();
+})();
+</script>
+
+<style id="gw-upgrade20-style">
+#gw20Tools{margin:16px 0}.gw20-card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.16)}.gw20-title{font-size:18px;font-weight:800;margin-bottom:8px}.gw20-row{display:flex;gap:8px;flex-wrap:wrap}.gw20-btn{border:0;border-radius:12px;padding:10px 13px;background:rgba(255,255,255,.09);color:inherit;font-weight:700;cursor:pointer}.gw20-btn:active{transform:scale(.98)}.gw20-modal{position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;z-index:9999}.gw20-modal.open{display:flex}.gw20-sheet{width:min(680px,100%);max-height:88vh;overflow:auto;background:#111827;border:1px solid rgba(255,255,255,.14);border-radius:24px 24px 0 0;padding:18px;box-shadow:0 -18px 50px rgba(0,0,0,.35)}.gw20-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.gw20-tag{padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}.gw20-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.gw20-stat>div{padding:10px;border-radius:12px;background:rgba(255,255,255,.055);text-align:center}.gw20-small{font-size:12px;opacity:.75}@media(max-width:560px){.gw20-stat{grid-template-columns:repeat(2,1fr)}.gw20-sheet{padding:14px}}
+</style>
+<section id="gwUpgrade20" class="gw-section">
+  <div class="gw20-card">
+    <div class="gw20-title">🎮 مرکز انتخاب بازی</div>
+    <div class="gw20-small">روی هر بازی بزن تا قوانین، تعداد بازیکن، وضعیت آنلاین و میانبر ورود را یکجا ببینی.</div>
+    <div class="gw20-row" style="margin-top:10px"><button class="gw20-btn" id="gw20OpenRecent">🕘 بازی‌های اخیر</button><button class="gw20-btn" id="gw20OpenFav">⭐ علاقه‌مندی‌ها</button><button class="gw20-btn" id="gw20Rules">📖 قوانین کلی</button></div>
+  </div>
+</section>
+<div id="gw20Modal" class="gw20-modal" role="dialog" aria-modal="true" aria-label="جزئیات بازی"><div class="gw20-sheet"><div class="gw20-row" style="justify-content:space-between;align-items:center"><h2 id="gw20Name" style="margin:0">جزئیات بازی</h2><button class="gw20-btn" id="gw20Close">✕ بستن</button></div><div id="gw20Tags" class="gw20-tags"></div><div class="gw20-stat"><div><b id="gw20Players">—</b><br><span class="gw20-small">بازیکن</span></div><div><b id="gw20Online">آنلاین</b><br><span class="gw20-small">نوع بازی</span></div><div><b id="gw20Fav">☆</b><br><span class="gw20-small">علاقه‌مندی</span></div></div><p id="gw20Desc"></p><div class="gw20-row"><button class="gw20-btn" id="gw20Play">▶️ بازی</button><button class="gw20-btn" id="gw20Join">👥 پیدا کردن اتاق</button><button class="gw20-btn" id="gw20Favorite">⭐ علاقه‌مندی</button></div></div></div>
+<script id="gw-upgrade20-script">
+(()=>{
+ const $=id=>document.getElementById(id), modal=$('gw20Modal'); let selected=null;
+ const fallback={
+ 'مافیا':['6–20','اجتماعی','نقش‌های مخفی، گفت‌وگو و رأی‌گیری.'],'شطرنج':['2','نوبتی','نبرد نوبتی روی صفحه شطرنج.'],'حکم':['4','کارتی','بازی تیمی چهار نفره با حکم.'],'UNO':['2–8','کارتی','کارت مناسب را بازی کن و دستت را زودتر خالی کن.'],'دوز':['2','نوبتی','سه مهره در یک ردیف بساز.'],'سنگ کاغذ قیچی':['2','سریع','حرکتت را انتخاب کن و نتیجه را هم‌زمان ببین.']};
+ const allNames=['حدس کلمه','کوئیز','2048 رقابتی','مین‌یاب','پازل سرعتی','هدف‌گیری','مسابقه ماشین','مسابقه دویدن','بقا مقابل هیولا','تیر و کمان','دوئل','دفاع قلعه','جمع‌آوری سکه','اشیای مخفی','نقاشی و حدس','گنج‌یابی','ترکیب آیتم‌ها','پادشاه','نقش مخفی','بازی انتخابی','گفت‌وگوی رقابتی','تور روزانه','تاس','تصاحب قلمرو','چالش نهایی','کارت'];
+ allNames.forEach(n=>fallback[n]=['2–12','چندبازیکنه','مرحله را انجام بده و نتیجه‌ات را با دیگر بازیکنان مقایسه کن.']);
+ function favoriteSet(){try{return new Set(JSON.parse(localStorage.getItem('gw_favorites')||'[]'))}catch(e){return new Set()}}
+ function open(name){selected=name;const d=fallback[name]||['2–12','آنلاین','راهنمای این بازی در نسخه فعلی محدود است.'];$('gw20Name').textContent=name;$('gw20Players').textContent=d[0];$('gw20Online').textContent=d[1];$('gw20Desc').textContent=d[2];const f=favoriteSet().has(name);$('gw20Fav').textContent=f?'★':'☆';$('gw20Favorite').textContent=f?'★ حذف از علاقه‌مندی':'⭐ افزودن به علاقه‌مندی';$('gw20Tags').innerHTML='<span class="gw20-tag">📱 مناسب موبایل</span><span class="gw20-tag">🌐 قابلیت آنلاین</span><span class="gw20-tag">🎯 رقابتی</span>';modal.classList.add('open')}
+ function close(){modal.classList.remove('open');selected=null}
+ $('gw20Close')?.addEventListener('click',close);modal?.addEventListener('click',e=>{if(e.target===modal)close()});
+ $('gw20Favorite')?.addEventListener('click',()=>{if(!selected)return;const s=favoriteSet();s.has(selected)?s.delete(selected):s.add(selected);localStorage.setItem('gw_favorites',JSON.stringify([...s]));open(selected)});
+ $('gw20Join')?.addEventListener('click',()=>{close();document.getElementById('rooms')?.scrollIntoView({behavior:'smooth',block:'start'});});
+ $('gw20Play')?.addEventListener('click',()=>{if(!selected)return;try{if(typeof window.openUnifiedGame==='function'&&window.currentOnlineRoomCode){window.openUnifiedGame(selected,window.currentOnlineRoomCode);close();return}}catch(e){}const el=[...document.querySelectorAll('[data-game],.game-card,.game')].find(x=>x.textContent.includes(selected));if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.click?.()}close()});
+ $('gw20Rules')?.addEventListener('click',()=>alert('برای بازی آنلاین: وارد اتاق شو، قوانین همان بازی را بخوان، نوبت خودت را رعایت کن و از چت برای هماهنگی استفاده کن. قوانین اختصاصی هر بازی داخل راهنمای آن نمایش داده می‌شود.'));
+ $('gw20OpenRecent')?.addEventListener('click',()=>{const n=localStorage.getItem('gw_last_game');if(n)open(n);else alert('هنوز بازی اخیری ثبت نشده است.')});
+ $('gw20OpenFav')?.addEventListener('click',()=>{const s=[...favoriteSet()];if(s[0])open(s[0]);else alert('هنوز بازی‌ای به علاقه‌مندی‌ها اضافه نشده است.')});
+ document.addEventListener('click',e=>{const el=e.target.closest('[data-game],.game-card,.game');if(!el||modal?.classList.contains('open'))return;const text=el.getAttribute('data-game')||el.textContent||'';const n=allNames.concat(Object.keys(fallback)).find(x=>text.includes(x));if(n){localStorage.setItem('gw_last_game',n);open(n)}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+
+
+<style id="gw-upgrade21-style">
+#gw21Hub{margin:16px 0}.gw21-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gw21-box{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px}.gw21-title{font-weight:900;font-size:17px;margin-bottom:6px}.gw21-muted{font-size:12px;opacity:.72}.gw21-list{display:flex;flex-direction:column;gap:7px;margin-top:9px}.gw21-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border-radius:12px;background:rgba(255,255,255,.05)}.gw21-item button{border:0;border-radius:9px;padding:7px 9px;background:rgba(255,255,255,.1);color:inherit;font-weight:700}.gw21-progress{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}.gw21-fill{height:100%;width:0;background:linear-gradient(90deg,#7c5cff,#00d4ff);transition:width .35s ease}.gw21-status{display:flex;align-items:center;gap:7px;margin-top:8px}.gw21-dot{width:9px;height:9px;border-radius:50%;background:#777;display:inline-block}.gw21-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.gw21-actions button{border:0;border-radius:11px;padding:9px 11px;background:rgba(255,255,255,.09);color:inherit;font-weight:800}.gw21-empty{opacity:.6;padding:7px 0}@media(max-width:560px){.gw21-grid{grid-template-columns:1fr}}
+</style>
+<section id="gwUpgrade21" class="gw-section">
+ <div class="gw21-grid">
+  <div class="gw21-box">
+   <div class="gw21-title">⭐ علاقه‌مندی‌های واقعی</div>
+   <div class="gw21-muted">لیست بازی‌هایی که ذخیره کرده‌ای.</div>
+   <div id="gw21FavList" class="gw21-list"></div>
+  </div>
+  <div class="gw21-box">
+   <div class="gw21-title">🕘 بازی‌های اخیر</div>
+   <div class="gw21-muted">آخرین بازی‌هایی که باز کرده‌ای.</div>
+   <div id="gw21RecentList" class="gw21-list"></div>
+  </div>
+  <div class="gw21-box">
+   <div class="gw21-title">🎯 هدف امروز</div>
+   <div class="gw21-muted" id="gw21GoalText">۰ از ۳ بازی متفاوت</div>
+   <div class="gw21-progress"><div id="gw21GoalFill" class="gw21-fill"></div></div>
+   <div class="gw21-actions"><button id="gw21Quick">🎲 بازی سریع</button><button id="gw21Reset">↻ تازه‌سازی</button></div>
+  </div>
+  <div class="gw21-box">
+   <div class="gw21-title">🛡️ سلامت محلی</div>
+   <div class="gw21-muted">وضعیت ذخیره‌سازی و رابط بازی.</div>
+   <div class="gw21-status"><span id="gw21Dot" class="gw21-dot"></span><span id="gw21Health">در حال بررسی…</span></div>
+   <div class="gw21-actions"><button id="gw21Repair">🔧 بررسی و اصلاح داده‌ها</button></div>
+  </div>
+ </div>
+</section>
+<script id="gw-upgrade21-script">
+(()=>{
+ const $=id=>document.getElementById(id), key='gw21_state_v1';
+ const safeRead=()=>{try{const x=JSON.parse(localStorage.getItem(key)||'null');return x&&typeof x==='object'?x:{recent:[],favorites:[],today:'',playedToday:[]}}catch(e){return {recent:[],favorites:[],today:'',playedToday:[]}}};
+ const safeWrite=x=>{try{localStorage.setItem(key,JSON.stringify(x));return true}catch(e){return false}};
+ const state=()=>{let x=safeRead(),d=new Date().toISOString().slice(0,10);if(x.today!==d){x.today=d;x.playedToday=[];safeWrite(x)}return x};
+ const names=()=>{try{return Array.isArray(window.games)?window.games.map(g=>g&&g[1]).filter(Boolean):[]}catch(e){return[]}};
+ function clean(){let x=state(),valid=new Set(names());x.recent=(x.recent||[]).filter(n=>valid.has(n)).slice(0,10);x.favorites=(x.favorites||[]).filter(n=>valid.has(n)).slice(0,30);x.playedToday=[...(new Set((x.playedToday||[]).filter(n=>valid.has(n))))].slice(0,30);safeWrite(x);return x}
+ function syncLegacy(x){try{localStorage.setItem('gw_favorites',JSON.stringify(x.favorites));localStorage.setItem('gw_favorites_count',String(x.favorites.length));if(x.recent[0])localStorage.setItem('gw_last_game',x.recent[0]);if(x.recent[0])localStorage.setItem('gw_last_game_name',x.recent[0])}catch(e){}}
+ function openName(n){const list=names(),i=list.indexOf(n);if(i>=0&&typeof window.showGame==='function'){window.showGame(i);return true}return false}
+ function render(){let x=clean();syncLegacy(x);const fav=$('gw21FavList'),rec=$('gw21RecentList');
+  const row=(n,remove)=>`<div class="gw21-item"><span>${n}</span><span><button data-gw21-open="${encodeURIComponent(n)}">▶</button>${remove?`<button data-gw21-remove="${encodeURIComponent(n)}">✕</button>`:''}</span></div>`;
+  if(fav)fav.innerHTML=x.favorites.length?x.favorites.map(n=>row(n,true)).join(''):'<div class="gw21-empty">هنوز بازی‌ای ذخیره نشده.</div>';
+  if(rec)rec.innerHTML=x.recent.length?x.recent.slice(0,6).map(n=>row(n,false)).join(''):'<div class="gw21-empty">هنوز بازی‌ای باز نشده.</div>';
+  const c=x.playedToday.length,p=Math.min(100,c/3*100);if($('gw21GoalText'))$('gw21GoalText').textContent=`${c} از ۳ بازی متفاوت`;if($('gw21GoalFill'))$('gw21GoalFill').style.width=p+'%';
+  const ok=(()=>{try{const t='__gw21_test__';localStorage.setItem(t,'1');localStorage.removeItem(t);return true}catch(e){return false}})();if($('gw21Dot'))$('gw21Dot').style.background=ok?'#34d399':'#f87171';if($('gw21Health'))$('gw21Health').textContent=ok?'ذخیره‌سازی سالم و آماده است.':'ذخیره‌سازی دستگاه در دسترس نیست.';
+ }
+ function record(n){if(!n)return;let x=state();x.recent=[n,...(x.recent||[]).filter(v=>v!==n)].slice(0,10);x.playedToday=[...(new Set([...(x.playedToday||[]),n]))].slice(0,30);safeWrite(x);syncLegacy(x);render()}
+ function toggle(n){let x=state();x.favorites=x.favorites||[];const i=x.favorites.indexOf(n);if(i>=0)x.favorites.splice(i,1);else x.favorites.unshift(n);safeWrite(x);syncLegacy(x);render()}
+ document.addEventListener('click',e=>{const o=e.target.closest('[data-gw21-open]');if(o){e.preventDefault();openName(decodeURIComponent(o.dataset.gw21Open));return}const r=e.target.closest('[data-gw21-remove]');if(r){e.preventDefault();toggle(decodeURIComponent(r.dataset.gw21Remove));return}});
+ $('gw21Quick')?.addEventListener('click',()=>{const list=names();if(list.length)openName(list[Math.floor(Math.random()*list.length)])});
+ $('gw21Reset')?.addEventListener('click',render);
+ $('gw21Repair')?.addEventListener('click',()=>{const x=clean();safeWrite(x);syncLegacy(x);render();if(typeof window.gwToast==='function')window.gwToast('داده‌های بازی بررسی و مرتب شدند.');else alert('داده‌های بازی بررسی و مرتب شدند.')});
+ const oldShow=window.showGame;if(typeof oldShow==='function'){window.showGame=function(i){try{const n=names()[i];if(n)record(n)}catch(e){}return oldShow.apply(this,arguments)}}
+ render();window.gw21Record=record;window.gw21Render=render;
+})();
+</script>
+
+
+<style id="gw-upgrade22-style">
+#gwUpgrade22{margin:16px 0;padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(145deg,rgba(30,41,59,.92),rgba(15,23,42,.92));box-shadow:0 12px 35px rgba(0,0,0,.22)}
+#gwUpgrade22 .gw22-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#gwUpgrade22 .gw22-card{padding:13px;border-radius:17px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+#gwUpgrade22 button{border:0;border-radius:12px;padding:10px 12px;margin:4px;cursor:pointer;font-weight:700;background:rgba(255,255,255,.1);color:inherit}
+#gwUpgrade22 button:active{transform:scale(.98)}
+#gw22State{font-size:13px;line-height:1.7;opacity:.9}
+#gw22Backup{width:100%;min-height:70px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.16);color:inherit;padding:10px;box-sizing:border-box}
+@media(max-width:560px){#gwUpgrade22 .gw22-grid{grid-template-columns:1fr}#gwUpgrade22{padding:12px}}
+</style>
+<section id="gwUpgrade22" aria-label="مرکز مدیریت GameWorld">
+  <div style="font-size:20px;font-weight:900">🧰 مرکز مدیریت GameWorld</div>
+  <div style="opacity:.75;font-size:12px;margin:5px 0 12px">نسخهٔ جدید برای محافظت، تعمیر و پشتیبان‌گیری از اطلاعات بازی‌های روی دستگاه.</div>
+  <div class="gw22-grid">
+    <div class="gw22-card"><b>🛡️ سلامت اطلاعات</b><div id="gw22State">در حال بررسی...</div><button id="gw22Repair">بررسی و تعمیر</button></div>
+    <div class="gw22-card"><b>💾 پشتیبان</b><div style="font-size:12px;opacity:.75">اطلاعات محلی علاقه‌مندی‌ها، بازی‌های اخیر و مأموریت‌ها</div><button id="gw22Export">ساخت پشتیبان</button><button id="gw22Import">بازیابی</button></div>
+    <div class="gw22-card"><b>♿ دسترسی‌پذیری</b><div><button id="gw22Font">اندازه متن</button><button id="gw22Reduce">حرکت کمتر</button></div></div>
+    <div class="gw22-card"><b>🧹 پاک‌سازی</b><div style="font-size:12px;opacity:.75">داده‌های موقت را بدون حذف حساب و پیشرفت اصلی پاک می‌کند.</div><button id="gw22Clean">پاک‌سازی داده‌های موقت</button></div>
+  </div>
+  <textarea id="gw22Backup" hidden aria-label="پشتیبان داده"></textarea>
+</section>
+<script id="gw-upgrade22-script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const KEY='gw_unified_state_v22';
+ const gameNames=()=>{const a=typeof games!=='undefined'&&Array.isArray(games)?games.map(x=>Array.isArray(x)?String(x[1]||''):String(x)).filter(Boolean):[];return new Set(a.concat(['Mafia','Chess','Hokm','UNO','Guess the Word','General Knowledge Quiz','2048','Minesweeper','Speed Puzzle','Rock Paper Scissors','Target Shooting','Car Racing','Running Race','Survival vs Monsters','Bow and Arrow','Duel','Castle Defense','Coin Rush','Hidden Object','Draw & Guess','Treasure Hunt','Item Combination','King','Hidden Role','Choice Game','Dialogue','Daily Tournament','Dice','Territory Capture','Final Challenge']))};
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem(KEY)||'{}');return x&&typeof x==='object'?x:{}}catch(e){return {}}};
+ const write=x=>{try{localStorage.setItem(KEY,JSON.stringify(x));return true}catch(e){return false}};
+ function repair(){
+   let x=read(), valid=gameNames();
+   if(!Array.isArray(x.favorites))x.favorites=[]; if(!Array.isArray(x.recent))x.recent=[]; if(!Array.isArray(x.playedToday))x.playedToday=[];
+   x.favorites=[...new Set(x.favorites.map(String).filter(n=>valid.has(n)))].slice(0,30);
+   x.recent=[...new Set(x.recent.map(String).filter(n=>valid.has(n)))].slice(0,10);
+   x.playedToday=[...new Set(x.playedToday.map(String).filter(n=>valid.has(n)))].slice(0,30);
+   x.updatedAt=new Date().toISOString(); write(x);
+   try{localStorage.setItem('gw_favorites',JSON.stringify(x.favorites));localStorage.setItem('gw_favorites_count',String(x.favorites.length));if(x.recent[0])localStorage.setItem('gw_last_game',x.recent[0]);}catch(e){}
+   return x;
+ }
+ function render(){const x=repair();const el=$('gw22State');if(!el)return;let storage='نامشخص';try{localStorage.setItem('__gw22__','1');localStorage.removeItem('__gw22__');storage='سالم'}catch(e){storage='در دسترس نیست'}el.textContent=`ذخیره‌سازی: ${storage} · علاقه‌مندی: ${x.favorites.length} · بازی‌های اخیر: ${x.recent.length} · آخرین بررسی: ${new Date(x.updatedAt||Date.now()).toLocaleTimeString('fa-IR')}`;}
+ $('gw22Repair')?.addEventListener('click',()=>{render();if(typeof window.gwToast==='function')window.gwToast('اطلاعات بررسی و تعمیر شد.');});
+ $('gw22Export')?.addEventListener('click',()=>{const box=$('gw22Backup');box.hidden=false;box.value=JSON.stringify({version:22,state:repair(),profile:{name:localStorage.getItem('gw_player_name')||'',avatar:localStorage.getItem('gw_avatar')||''},missions:localStorage.getItem('gw_missions')||'{}'},null,2);box.select();try{navigator.clipboard?.writeText(box.value)}catch(e){} if(typeof window.gwToast==='function')window.gwToast('پشتیبان آماده و در کلیپ‌بورد کپی شد.');});
+ $('gw22Import')?.addEventListener('click',()=>{const box=$('gw22Backup');box.hidden=false;const raw=prompt('متن پشتیبان را وارد کن:');if(!raw)return;try{const o=JSON.parse(raw);if(!o||typeof o!=='object'||!o.state)throw Error('bad');write(o.state);if(o.profile){localStorage.setItem('gw_player_name',String(o.profile.name||'').slice(0,24));localStorage.setItem('gw_avatar',String(o.profile.avatar||'').slice(0,500));}if(typeof o.missions==='string')localStorage.setItem('gw_missions',o.missions);render();if(typeof renderProfile==='function')renderProfile();alert('پشتیبان با موفقیت بازیابی شد.');}catch(e){alert('پشتیبان معتبر نیست.');}});
+ $('gw22Font')?.addEventListener('click',()=>{const n=Number(localStorage.getItem('gw_font_scale')||1);const next=n>=1.2?1:n+.1;localStorage.setItem('gw_font_scale',next);document.documentElement.style.fontSize=(next*100)+'%';});
+ $('gw22Reduce')?.addEventListener('click',()=>{const on=localStorage.getItem('gw_reduce_motion')==='1';localStorage.setItem('gw_reduce_motion',on?'0':'1');document.documentElement.classList.toggle('gw-reduce-motion',!on);});
+ $('gw22Clean')?.addEventListener('click',()=>{['gw_demo_online','gw_demo_rooms','gw_last_visit','gw13NotificationsCleared'].forEach(k=>localStorage.removeItem(k));if(typeof window.gwToast==='function')window.gwToast('داده‌های موقت پاک شد.');render();});
+ render();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: luna-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: APP_VERSION
+        value: 0.8.2
+      - key: DATABASE_PATH
+        value: /var/data/luna.db
+      - key: ADMIN_API_KEY
+        generateValue: true
+      - key: BALE_BOT_TOKEN
+        sync: false
+      - key: BALE_WEBHOOK_SECRET
+        generateValue: true
+      - key: BALE_WEBHOOK_URL
+        sync: false
+      - key: FAL_KEY
+        sync: false
+    disk:
+      name: luna-data
+      mountPath: /var/data
+      sizeGB: 1
